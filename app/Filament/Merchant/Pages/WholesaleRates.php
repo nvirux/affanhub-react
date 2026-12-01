@@ -8,8 +8,10 @@ use App\Models\Network;
 use App\Models\Plan;
 use App\Models\PlanAirtimeDiscount;
 use App\Models\PlanDataPrice;
+use App\Models\PlatformSetting;
 use App\Models\Service;
 use App\Models\Slip;
+use App\Models\Subscription;
 use BackedEnum;
 use Filament\Facades\Filament;
 use Filament\Pages\Page;
@@ -20,13 +22,15 @@ use UnitEnum;
 
 class WholesaleRates extends Page
 {
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBolt;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTag;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Settings';
+    protected static string|UnitEnum|null $navigationGroup = null;
 
-    protected static ?string $title = 'Wholesale Rates & Pricing';
+    protected static ?string $slug = 'pricing-rates';
 
-    protected static ?string $navigationLabel = 'Wholesale Rates';
+    protected static ?string $title = 'Pricing & Wholesale Rates';
+
+    protected static ?string $navigationLabel = 'Pricing & Rates';
 
     protected static ?int $navigationSort = 2;
 
@@ -52,13 +56,16 @@ class WholesaleRates extends Page
         $this->activeTab = $tab;
     }
 
-    public function getCurrentPlanProperty(): ?Plan
+    public function getActiveSubscriptionProperty(): ?Subscription
     {
         $tenant = Filament::getTenant();
-        $subscription = $tenant?->subscriptions()
-            ->where('status', 'active')
-            ->latest()
-            ->first();
+
+        return $tenant?->activeSubscription;
+    }
+
+    public function getCurrentPlanProperty(): ?Plan
+    {
+        $subscription = $this->activeSubscription;
 
         if ($subscription && $subscription->plan) {
             return $subscription->plan;
@@ -67,11 +74,38 @@ class WholesaleRates extends Page
         return Plan::where('slug', 'starter')->first() ?? Plan::first();
     }
 
+    public function getIsEnterpriseProperty(): bool
+    {
+        return strtolower((string) ($this->currentPlan?->slug ?? 'starter')) === 'enterprise';
+    }
+
     public function getIsProOrHigherProperty(): bool
     {
-        $slug = $this->currentPlan->slug ?? 'starter';
+        $slug = strtolower((string) ($this->currentPlan?->slug ?? 'starter'));
 
-        return in_array($slug, ['pro', 'enterprise']);
+        return in_array($slug, ['pro', 'enterprise'], true);
+    }
+
+    /**
+     * Plans visible on this page: show Starter, Pro (and any active non-enterprise plans),
+     * and show Enterprise pricing ONLY if the active store is on the Enterprise plan.
+     *
+     * @return Collection<int, Plan>
+     */
+    public function getVisiblePlansProperty(): Collection
+    {
+        $isEnterprise = $this->isEnterprise;
+
+        return Plan::where('is_active', true)
+            ->get()
+            ->filter(fn (Plan $plan) => strtolower((string) $plan->slug) !== 'enterprise' || $isEnterprise)
+            ->sortBy(fn (Plan $plan) => match (strtolower((string) $plan->slug)) {
+                'starter' => 1,
+                'pro' => 2,
+                'enterprise' => 3,
+                default => 100 + $plan->id,
+            })
+            ->values();
     }
 
     public function getStarterPlanProperty(): ?Plan
@@ -86,15 +120,19 @@ class WholesaleRates extends Page
 
     public function getNetworksProperty(): Collection
     {
-        return Network::where('is_active', true)->get();
+        return Network::where('is_active', true)->orderBy('sort_order')->get();
+    }
+
+    public function getDataPlansCountProperty(): int
+    {
+        return DataPlan::where('is_active', true)->count();
     }
 
     public function getDataPlansListProperty(): Collection
     {
-        $starterPlan = $this->starterPlan;
-        $proPlan = $this->proPlan;
+        $visiblePlans = $this->visiblePlans;
         $currentPlan = $this->currentPlan;
-        $isPro = $this->isProOrHigher;
+        $starterPlan = $visiblePlans->firstWhere('slug', 'starter') ?? $this->starterPlan;
 
         $query = DataPlan::with(['network', 'dataType'])
             ->where('is_active', true);
@@ -112,27 +150,43 @@ class WholesaleRates extends Page
             });
         }
 
-        $starterPrices = $starterPlan
-            ? PlanDataPrice::where('plan_id', $starterPlan->id)->pluck('wholesale_price', 'data_plan_id')
-            : collect();
+        $planIds = $visiblePlans->pluck('id')->all();
+        $planPricesByPlan = PlanDataPrice::whereIn('plan_id', $planIds)
+            ->get()
+            ->groupBy('plan_id')
+            ->map(fn (Collection $items) => $items->pluck('wholesale_price', 'data_plan_id'));
 
-        $proPrices = $proPlan
-            ? PlanDataPrice::where('plan_id', $proPlan->id)->pluck('wholesale_price', 'data_plan_id')
-            : collect();
+        return $query->get()->map(function (DataPlan $plan) use ($visiblePlans, $planPricesByPlan, $currentPlan, $starterPlan) {
+            $baseWholesale = (float) ($plan->selling_price ?? $plan->default_retail_price ?? $plan->cost_price ?? 0.0);
+            $vendorCost = (float) ($plan->cost_price ?? 0.0);
 
-        return $query->get()->map(function (DataPlan $plan) use ($starterPrices, $proPrices, $isPro) {
-            $basePrice = (float) ($plan->selling_price ?? $plan->cost_price ?? 0);
+            $rates = [];
+            foreach ($visiblePlans as $tierPlan) {
+                $slug = strtolower((string) $tierPlan->slug);
+                $rawPrice = $planPricesByPlan->get($tierPlan->id)?->get($plan->id);
 
-            $starterRate = isset($starterPrices[$plan->id])
-                ? (float) $starterPrices[$plan->id]
-                : $basePrice;
+                $wholesale = ($rawPrice !== null && (float) $rawPrice > 0)
+                    ? (float) $rawPrice
+                    : $baseWholesale;
 
-            $proRate = isset($proPrices[$plan->id])
-                ? (float) $proPrices[$plan->id]
-                : max(0, $starterRate - 10.0); // Default ₦10 discount if not explicitly set
+                if ($vendorCost > 0) {
+                    $floorWholesale = round($vendorCost + $plan->getMinProfitFloor($slug), 2);
+                    $wholesale = max($wholesale, $floorWholesale);
+                }
 
-            $activeRate = $isPro ? $proRate : $starterRate;
-            $savings = max(0, $starterRate - $proRate);
+                $rates[$tierPlan->id] = $wholesale;
+            }
+
+            $starterRate = $starterPlan && isset($rates[$starterPlan->id])
+                ? $rates[$starterPlan->id]
+                : $baseWholesale;
+
+            $activeRate = $currentPlan && isset($rates[$currentPlan->id])
+                ? $rates[$currentPlan->id]
+                : $starterRate;
+
+            $proPlan = $visiblePlans->firstWhere('slug', 'pro');
+            $proRate = $proPlan && isset($rates[$proPlan->id]) ? $rates[$proPlan->id] : $starterRate;
 
             return [
                 'id' => $plan->id,
@@ -141,52 +195,69 @@ class WholesaleRates extends Page
                 'network_id' => $plan->network_id,
                 'data_type' => $plan->dataType?->name ?? 'Standard',
                 'validity' => $plan->validity ?? '30 Days',
+                'rates' => $rates,
                 'starter_rate' => $starterRate,
                 'pro_rate' => $proRate,
                 'active_rate' => $activeRate,
-                'savings' => $savings,
+                'savings' => max(0, round($starterRate - $proRate, 2)),
             ];
         });
     }
 
     public function getAirtimeDiscountsListProperty(): Collection
     {
-        $starterPlan = $this->starterPlan;
-        $proPlan = $this->proPlan;
-        $isPro = $this->isProOrHigher;
+        $visiblePlans = $this->visiblePlans;
+        $currentPlan = $this->currentPlan;
+        $starterPlan = $visiblePlans->firstWhere('slug', 'starter') ?? $this->starterPlan;
 
-        $networks = Network::where('is_active', true)->get();
+        $networks = Network::where('is_active', true)->orderBy('sort_order')->get();
         $discounts = AirtimeDiscount::where('is_active', true)->get()->keyBy('network_id');
+        $minAirtimeProfitPercent = (float) PlatformSetting::get('vtu_min_airtime_profit_percent', 0.50);
 
-        $starterDiscounts = $starterPlan
-            ? PlanAirtimeDiscount::where('plan_id', $starterPlan->id)->pluck('wholesale_discount', 'network_id')
-            : collect();
+        $planIds = $visiblePlans->pluck('id')->all();
+        $planDiscountsByPlan = PlanAirtimeDiscount::whereIn('plan_id', $planIds)
+            ->get()
+            ->groupBy('plan_id')
+            ->map(fn (Collection $items) => $items->pluck('wholesale_discount', 'network_id'));
 
-        $proDiscounts = $proPlan
-            ? PlanAirtimeDiscount::where('plan_id', $proPlan->id)->pluck('wholesale_discount', 'network_id')
-            : collect();
+        return $networks->map(function (Network $network) use ($discounts, $visiblePlans, $planDiscountsByPlan, $currentPlan, $starterPlan, $minAirtimeProfitPercent) {
+            $global = $discounts->get($network->id);
+            $globalBuyDiscount = $global ? (float) $global->buy_discount : 3.00;
+            $baseDiscount = $global ? (float) $global->default_merchant_discount : 2.00;
+            $maxAllowedDiscount = max(0.0, round($globalBuyDiscount - $minAirtimeProfitPercent, 2));
 
-        return $networks->map(function (Network $network) use ($discounts, $starterDiscounts, $proDiscounts, $isPro) {
-            $baseDiscount = (float) ($discounts[$network->id]->default_merchant_discount ?? 2.0);
+            $tierDiscounts = [];
+            foreach ($visiblePlans as $tierPlan) {
+                $rawDisc = $planDiscountsByPlan->get($tierPlan->id)?->get($network->id);
+                $effectiveDisc = $rawDisc !== null ? (float) $rawDisc : $baseDiscount;
+                $tierDiscounts[$tierPlan->id] = min($effectiveDisc, $maxAllowedDiscount);
+            }
 
-            $starterDisc = isset($starterDiscounts[$network->id])
-                ? (float) $starterDiscounts[$network->id]
-                : $baseDiscount;
+            $starterDisc = $starterPlan && isset($tierDiscounts[$starterPlan->id])
+                ? $tierDiscounts[$starterPlan->id]
+                : min($baseDiscount, $maxAllowedDiscount);
 
-            $proDisc = isset($proDiscounts[$network->id])
-                ? (float) $proDiscounts[$network->id]
-                : ($starterDisc + 1.5); // Default +1.5% extra margin for Pro
+            $activeDisc = $currentPlan && isset($tierDiscounts[$currentPlan->id])
+                ? $tierDiscounts[$currentPlan->id]
+                : $starterDisc;
 
-            $activeDisc = $isPro ? $proDisc : $starterDisc;
+            $proPlan = $visiblePlans->firstWhere('slug', 'pro');
+            $proDisc = $proPlan && isset($tierDiscounts[$proPlan->id]) ? $tierDiscounts[$proPlan->id] : $starterDisc;
 
             return [
                 'network' => $network->name,
+                'discounts' => $tierDiscounts,
                 'starter_discount' => $starterDisc,
                 'pro_discount' => $proDisc,
                 'active_discount' => $activeDisc,
-                'extra_discount' => max(0, $proDisc - $starterDisc),
+                'extra_discount' => max(0, round($proDisc - $starterDisc, 2)),
             ];
         });
+    }
+
+    public function getMaxActiveAirtimeDiscountProperty(): float
+    {
+        return (float) ($this->airtimeDiscountsList->max('active_discount') ?? 0.0);
     }
 
     public function getIdentityServicesListProperty(): Collection

@@ -7,6 +7,7 @@ use App\Filament\Merchant\Pages\Auth\EmailVerificationPrompt;
 use App\Filament\Merchant\Pages\Auth\Register;
 use App\Filament\Merchant\Pages\Dashboard;
 use App\Filament\Merchant\Pages\RegisterStore;
+use App\Filament\Merchant\Pages\WholesaleRates;
 use App\Http\Middleware\EnsureMerchantHasPhone;
 use App\Http\Middleware\RememberActiveStore;
 use App\Models\Store;
@@ -27,6 +28,7 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Route;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class MerchantPanelProvider extends PanelProvider
@@ -80,6 +82,11 @@ class MerchantPanelProvider extends PanelProvider
             ->pages([
                 Dashboard::class,
             ])
+            ->authenticatedTenantRoutes(function () {
+                Route::get('/wholesale-rates', function () {
+                    return redirect()->to(WholesaleRates::getUrl(parameters: request()->query()), 301);
+                })->name('pages.wholesale-rates.legacy');
+            })
             ->renderHook(
                 PanelsRenderHook::BODY_START,
                 fn () => view('filament.merchant.components.impersonation-banner')
