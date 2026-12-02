@@ -22,7 +22,7 @@ class WalletTransactionResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Finance & Wallet';
+    protected static string|UnitEnum|null $navigationGroup = 'Finance';
 
     protected static ?string $navigationLabel = 'Wallet Transactions';
 

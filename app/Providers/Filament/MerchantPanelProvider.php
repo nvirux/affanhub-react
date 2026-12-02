@@ -67,7 +67,7 @@ class MerchantPanelProvider extends PanelProvider
                 'VTU Services',
                 'Identity Services',
                 'CAC Services',
-                'Finance & Wallet',
+                'Finance',
                 'Customers & Growth',
                 'Settings',
                 'Help & Resources',

@@ -21,17 +21,38 @@ class StoreWallet extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedWallet;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Finance & Wallet';
+    protected static string|\UnitEnum|null $navigationGroup = 'Finance';
 
     protected string $view = 'filament.merchant.pages.store-wallet';
 
     protected static ?string $slug = 'wallet';
 
-    protected static ?string $title = 'Wallet';
+    protected static ?string $title = 'Wallet & Profit';
 
-    protected static ?string $navigationLabel = 'Wallet';
+    protected static ?string $navigationLabel = 'Wallet & Profit';
 
     protected static ?int $navigationSort = 1;
+
+    public static function getNavigationBadge(): ?string
+    {
+        $store = Filament::getTenant();
+
+        if (! $store) {
+            return null;
+        }
+
+        $balance = (float) ($store->wallets()->where('type', 'main')->value('balance') ?? 0);
+
+        return '₦'.number_format($balance, 0);
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        $store = Filament::getTenant();
+        $balance = (float) ($store?->wallets()->where('type', 'main')->value('balance') ?? 0);
+
+        return $balance > 0 ? 'success' : 'warning';
+    }
 
     public static function canAccess(): bool
     {

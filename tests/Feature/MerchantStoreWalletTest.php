@@ -109,3 +109,13 @@ test('merchant wallet renders all tabs and modals cleanly', function () {
         ->assertSee('Platform Base Gateway Fee')
         ->assertSee('Configure Customer Funding Fee Policy');
 });
+
+test('store wallet navigation badge shows formatted operating balance and warning when empty', function () {
+    expect(StoreWallet::getNavigationBadge())->toBe('₦0');
+    expect(StoreWallet::getNavigationBadgeColor())->toBe('warning');
+
+    $this->store->mainWallet()->update(['balance' => 12500.00]);
+
+    expect(StoreWallet::getNavigationBadge())->toBe('₦12,500');
+    expect(StoreWallet::getNavigationBadgeColor())->toBe('success');
+});

@@ -1,4 +1,5 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
+import wholesaleRates from './wholesale-rates'
 /**
 * @see \App\Filament\Merchant\Pages\Billing::__invoke
  * @see app/Filament/Merchant/Pages/Billing.php:7
@@ -1124,24 +1125,24 @@ wallet.head = (args: { tenant: string | number | { public_id: string | number } 
 /**
 * @see \App\Filament\Merchant\Pages\WholesaleRates::__invoke
  * @see app/Filament/Merchant/Pages/WholesaleRates.php:7
- * @route '//merchant.localhost/{tenant}/wholesale-rates'
+ * @route '//merchant.localhost/{tenant}/pricing-rates'
  */
-export const wholesaleRates = (args: { tenant: string | number | { public_id: string | number } } | [tenant: string | number | { public_id: string | number } ] | string | number | { public_id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: wholesaleRates.url(args, options),
+export const pricingRates = (args: { tenant: string | number | { public_id: string | number } } | [tenant: string | number | { public_id: string | number } ] | string | number | { public_id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: pricingRates.url(args, options),
     method: 'get',
 })
 
-wholesaleRates.definition = {
+pricingRates.definition = {
     methods: ["get","head"],
-    url: '//merchant.localhost/{tenant}/wholesale-rates',
+    url: '//merchant.localhost/{tenant}/pricing-rates',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Filament\Merchant\Pages\WholesaleRates::__invoke
  * @see app/Filament/Merchant/Pages/WholesaleRates.php:7
- * @route '//merchant.localhost/{tenant}/wholesale-rates'
+ * @route '//merchant.localhost/{tenant}/pricing-rates'
  */
-wholesaleRates.url = (args: { tenant: string | number | { public_id: string | number } } | [tenant: string | number | { public_id: string | number } ] | string | number | { public_id: string | number }, options?: RouteQueryOptions) => {
+pricingRates.url = (args: { tenant: string | number | { public_id: string | number } } | [tenant: string | number | { public_id: string | number } ] | string | number | { public_id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { tenant: args }
     }
@@ -1164,7 +1165,7 @@ wholesaleRates.url = (args: { tenant: string | number | { public_id: string | nu
                 : args.tenant,
                 }
 
-    return wholesaleRates.definition.url
+    return pricingRates.definition.url
             .replace('{tenant}', parsedArgs.tenant.toString())
             .replace(/\/+$/, '') + queryParams(options)
 }
@@ -1172,48 +1173,48 @@ wholesaleRates.url = (args: { tenant: string | number | { public_id: string | nu
 /**
 * @see \App\Filament\Merchant\Pages\WholesaleRates::__invoke
  * @see app/Filament/Merchant/Pages/WholesaleRates.php:7
- * @route '//merchant.localhost/{tenant}/wholesale-rates'
+ * @route '//merchant.localhost/{tenant}/pricing-rates'
  */
-wholesaleRates.get = (args: { tenant: string | number | { public_id: string | number } } | [tenant: string | number | { public_id: string | number } ] | string | number | { public_id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: wholesaleRates.url(args, options),
+pricingRates.get = (args: { tenant: string | number | { public_id: string | number } } | [tenant: string | number | { public_id: string | number } ] | string | number | { public_id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: pricingRates.url(args, options),
     method: 'get',
 })
 /**
 * @see \App\Filament\Merchant\Pages\WholesaleRates::__invoke
  * @see app/Filament/Merchant/Pages/WholesaleRates.php:7
- * @route '//merchant.localhost/{tenant}/wholesale-rates'
+ * @route '//merchant.localhost/{tenant}/pricing-rates'
  */
-wholesaleRates.head = (args: { tenant: string | number | { public_id: string | number } } | [tenant: string | number | { public_id: string | number } ] | string | number | { public_id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: wholesaleRates.url(args, options),
+pricingRates.head = (args: { tenant: string | number | { public_id: string | number } } | [tenant: string | number | { public_id: string | number } ] | string | number | { public_id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: pricingRates.url(args, options),
     method: 'head',
 })
 
     /**
 * @see \App\Filament\Merchant\Pages\WholesaleRates::__invoke
  * @see app/Filament/Merchant/Pages/WholesaleRates.php:7
- * @route '//merchant.localhost/{tenant}/wholesale-rates'
+ * @route '//merchant.localhost/{tenant}/pricing-rates'
  */
-    const wholesaleRatesForm = (args: { tenant: string | number | { public_id: string | number } } | [tenant: string | number | { public_id: string | number } ] | string | number | { public_id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-        action: wholesaleRates.url(args, options),
+    const pricingRatesForm = (args: { tenant: string | number | { public_id: string | number } } | [tenant: string | number | { public_id: string | number } ] | string | number | { public_id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: pricingRates.url(args, options),
         method: 'get',
     })
 
             /**
 * @see \App\Filament\Merchant\Pages\WholesaleRates::__invoke
  * @see app/Filament/Merchant/Pages/WholesaleRates.php:7
- * @route '//merchant.localhost/{tenant}/wholesale-rates'
+ * @route '//merchant.localhost/{tenant}/pricing-rates'
  */
-        wholesaleRatesForm.get = (args: { tenant: string | number | { public_id: string | number } } | [tenant: string | number | { public_id: string | number } ] | string | number | { public_id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: wholesaleRates.url(args, options),
+        pricingRatesForm.get = (args: { tenant: string | number | { public_id: string | number } } | [tenant: string | number | { public_id: string | number } ] | string | number | { public_id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: pricingRates.url(args, options),
             method: 'get',
         })
             /**
 * @see \App\Filament\Merchant\Pages\WholesaleRates::__invoke
  * @see app/Filament/Merchant/Pages/WholesaleRates.php:7
- * @route '//merchant.localhost/{tenant}/wholesale-rates'
+ * @route '//merchant.localhost/{tenant}/pricing-rates'
  */
-        wholesaleRatesForm.head = (args: { tenant: string | number | { public_id: string | number } } | [tenant: string | number | { public_id: string | number } ] | string | number | { public_id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: wholesaleRates.url(args, {
+        pricingRatesForm.head = (args: { tenant: string | number | { public_id: string | number } } | [tenant: string | number | { public_id: string | number } ] | string | number | { public_id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: pricingRates.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
                             ...(options?.query ?? options?.mergeQuery ?? {}),
@@ -1222,9 +1223,10 @@ wholesaleRates.head = (args: { tenant: string | number | { public_id: string | n
             method: 'get',
         })
     
-    wholesaleRates.form = wholesaleRatesForm
+    pricingRates.form = pricingRatesForm
 const pages = {
-    billing: Object.assign(billing, billing),
+    wholesaleRates: Object.assign(wholesaleRates, wholesaleRates),
+billing: Object.assign(billing, billing),
 dashboard: Object.assign(dashboard, dashboard),
 domains: Object.assign(domains, domains),
 helpFaq: Object.assign(helpFaq, helpFaq),
@@ -1235,7 +1237,7 @@ activityLogs: Object.assign(activityLogs, activityLogs),
 serviceLayout: Object.assign(serviceLayout, serviceLayout),
 settings: Object.assign(settings, settings),
 wallet: Object.assign(wallet, wallet),
-wholesaleRates: Object.assign(wholesaleRates, wholesaleRates),
+pricingRates: Object.assign(pricingRates, pricingRates),
 }
 
 export default pages
