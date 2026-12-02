@@ -325,3 +325,28 @@ test('merchant can save primary and secondary contact phone numbers and whatsapp
         ->and($this->store->whatsapp_chat_message)->toBe('Hello from test')
         ->and($this->store->social_whatsapp)->toBe('https://chat.whatsapp.com/testgroup');
 });
+
+test('tenant without custom favicon renders dynamic first-letter svg favicon instead of affanhub icon', function () {
+    $this->store->name = 'Demo Storefront';
+    $this->store->primary_color = '#F97316';
+    $this->store->favicon_path = null;
+    $this->store->save();
+
+    tenancy()->initialize($this->store);
+
+    $view = view('app', [
+        'page' => [
+            'component' => 'Storefront/Themes/Classic',
+            'props' => [],
+            'url' => '/',
+            'version' => '',
+        ],
+    ])->render();
+
+    expect($view)->toContain('data:image/svg+xml,')
+        ->and($view)->toContain(rawurlencode('#F97316'))
+        ->and($view)->toContain(rawurlencode('>D<'))
+        ->and($view)->not->toContain('<link rel="icon" href="/affan-icon.png"');
+
+    tenancy()->end();
+});

@@ -30,10 +30,22 @@
             }
         </style>
 
-        {{-- Tenant Favicon or System Default --}}
+        {{-- Tenant Favicon, Dynamic First-Letter Fallback, or Central System Default --}}
         @if(tenant() && tenant('favicon_path'))
             <link rel="icon" href="{{ \Illuminate\Support\Facades\Storage::url(tenant('favicon_path')) }}" sizes="any">
             <link rel="apple-touch-icon" href="{{ \Illuminate\Support\Facades\Storage::url(tenant('favicon_path')) }}">
+        @elseif(tenant())
+            @php
+                $favStoreName = trim((string) (tenant('name') ?? 'S'));
+                $favInitial = mb_strtoupper(mb_substr($favStoreName !== '' ? $favStoreName : 'S', 0, 1));
+                $rawFavColor = (string) (tenant('primary_color') ?: '#059669');
+                $favBgColor = preg_match('/^#[0-9a-fA-F]{3,8}$/', $rawFavColor) ? $rawFavColor : '#059669';
+                $favTextColor = \App\Services\Branding\ColorHelper::getContrastForeground($favBgColor);
+                $favSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="' . $favBgColor . '"/><text x="50%" y="52%" dominant-baseline="central" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="34" font-weight="800" fill="' . $favTextColor . '">' . e($favInitial) . '</text></svg>';
+                $favDataUri = 'data:image/svg+xml,' . rawurlencode($favSvg);
+            @endphp
+            <link rel="icon" href="{{ $favDataUri }}" type="image/svg+xml">
+            <link rel="shortcut icon" href="{{ $favDataUri }}" type="image/svg+xml">
         @else
             <link rel="icon" href="/affan-icon.png" type="image/png">
             <link rel="shortcut icon" href="/affan-icon.png" type="image/png">
