@@ -3,6 +3,7 @@
 use App\Filament\Merchant\Pages\Auth\EditProfile;
 use App\Filament\Merchant\Pages\Auth\Register;
 use App\Filament\Merchant\Pages\RegisterStore;
+use App\Filament\Merchant\Widgets\OnboardingChecklistWidget;
 use App\Models\Owner;
 use App\Models\Plan;
 use App\Models\Store;
@@ -426,4 +427,30 @@ test('merchant profile has email disabled and cannot update email directly', fun
     expect($owner->fresh()->name)->toBe('Updated Profile Name');
     expect($owner->fresh()->phone)->toBe('08099998888');
     expect($owner->fresh()->email)->toBe('original@gmail.com');
+});
+
+test('onboarding checklist widget renders cleanly without redundant copy link button', function () {
+    $owner = Owner::create([
+        'name' => 'Checklist Owner',
+        'email' => 'checklist_owner@gmail.com',
+        'phone' => '08022223333',
+        'password' => bcrypt('password123'),
+        'email_verified_at' => now(),
+    ]);
+
+    $store = Store::create([
+        'name' => 'Checklist Store',
+        'owner_id' => $owner->id,
+    ]);
+
+    Filament::setCurrentPanel(Filament::getPanel('merchant'));
+    $this->actingAs($owner, 'owner');
+    Filament::setTenant($store);
+
+    Livewire::test(OnboardingChecklistWidget::class)
+        ->assertSuccessful()
+        ->assertSee('Get Your Website Ready for Business')
+        ->assertSee('Get your first customer')
+        ->assertSee('Share Your Website')
+        ->assertDontSee('Copy Link');
 });

@@ -46,7 +46,8 @@
         .ah-slim-header-left {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.5rem;
             min-width: 0;
             flex: 1;
         }
@@ -59,7 +60,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
-            white-space: nowrap;
+            line-height: 1.3;
         }
 
         .ah-slim-progress-badge {
@@ -254,15 +255,29 @@
             white-space: nowrap;
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 640px) {
             .ah-slim-checklist {
-                padding: 0.6rem 0.75rem;
+                padding: 0.65rem 0.75rem;
+            }
+            .ah-slim-header {
+                align-items: flex-start;
+            }
+            .ah-slim-title {
+                font-size: 0.8125rem;
+            }
+            .ah-slim-step-row {
+                padding: 0.5rem 0.6rem;
+                gap: 0.5rem;
             }
             .ah-slim-step-title {
-                font-size: 0.725rem;
+                font-size: 0.75rem;
+                white-space: normal;
+                overflow: visible;
+                text-overflow: clip;
+                line-height: 1.35;
             }
             .ah-slim-btn-primary, .ah-slim-btn-secondary {
-                padding: 0.2rem 0.45rem;
+                padding: 0.25rem 0.55rem;
                 font-size: 0.7rem;
             }
         }
@@ -284,7 +299,7 @@
         <div class="ah-slim-header">
             <div class="ah-slim-header-left">
                 <h3 class="ah-slim-title">
-                    <x-filament::icon icon="heroicon-m-rocket-launch" style="width: 15px; height: 15px; color: {{ $brandColor }};" />
+                    <x-filament::icon icon="heroicon-m-rocket-launch" style="width: 15px; height: 15px; flex-shrink: 0; color: {{ $brandColor }};" />
                     <span>Get Your Website Ready for Business</span>
                 </h3>
                 <span class="ah-slim-progress-badge {{ $progress === 100 ? 'done' : '' }}">
@@ -368,17 +383,6 @@
                                 </a>
                             @endif
                         @elseif($step['id'] === 'first_customer')
-                            <button
-                                type="button"
-                                x-data
-                                @click="navigator.clipboard.writeText('{{ $storeUrl }}'); $wire.markLinkCopied()"
-                                class="ah-slim-btn-secondary"
-                                title="Copy website link"
-                            >
-                                <x-filament::icon icon="heroicon-m-clipboard-document" style="width: 11px; height: 11px; color: #9ca3af;" />
-                                <span>Copy Link</span>
-                            </button>
-
                             <a
                                 href="{{ $step['url'] }}"
                                 target="_blank"

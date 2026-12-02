@@ -12,331 +12,403 @@
     @endphp
 
     <style>
-        .wallet-page-wrap {
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-            width: 100%;
+        .sw-wrap {
             font-family: inherit;
-        }
-
-        /* NAVIGATION TABS (MATCHING WHOLESALE-RATES / SETTINGS) */
-        .wallet-nav-tabs {
             display: flex;
-            align-items: center;
-            gap: 4px;
-            padding: 4px;
-            background-color: #f3f4f6;
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 1.75rem;
             width: 100%;
         }
 
-        @media (min-width: 640px) {
-            .wallet-nav-tabs {
-                display: inline-flex;
-                width: fit-content;
-            }
+        /* CARDS (MATCHING BILLING & PRICING-RATES) */
+        .sw-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
         }
 
-        .dark .wallet-nav-tabs {
-            background-color: #1f2937;
-            border-color: #374151;
-        }
-
-        .wallet-tab-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
-            font-size: 0.8125rem;
-            font-weight: 500;
-            border-radius: 6px;
-            border: none;
-            cursor: pointer;
-            background-color: transparent;
-            color: #6b7280;
-            transition: all 0.15s ease;
-            white-space: nowrap;
-            text-align: center;
-            flex: 1 1 auto;
-        }
-
-        @media (min-width: 640px) {
-            .wallet-tab-btn {
-                flex: 0 0 auto;
-            }
-        }
-
-        .wallet-tab-btn:hover {
-            color: #111827;
-        }
-
-        .dark .wallet-tab-btn:hover {
-            color: #ffffff;
-        }
-
-        .wallet-tab-btn.active {
+        .sw-card {
             background-color: #ffffff;
-            color: #111827;
-            font-weight: 600;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-        }
-
-        .dark .wallet-tab-btn.active {
-            background-color: #111827;
-            color: #ffffff;
-        }
-
-        /* CARD CONTAINERS */
-        .wallet-card {
-            background-color: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 1.25rem 1.5rem;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            padding: 1.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            position: relative;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+
+        .dark .sw-card {
+            background-color: #111827;
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .sw-panel {
+            background-color: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+        }
+
+        .dark .sw-panel {
+            background-color: #111827;
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .sw-panel-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #f3f4f6;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
             gap: 1rem;
         }
 
-        .dark .wallet-card {
-            background-color: #111827;
-            border-color: #1f2937;
+        .dark .sw-panel-header {
+            border-bottom-color: #1f2937;
         }
 
-        /* BUTTONS */
-        .wallet-btn-primary {
-            display: inline-flex;
+        .sw-amber-glow {
+            position: absolute;
+            right: -24px;
+            top: -24px;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background-color: rgba(245, 158, 11, 0.1);
+            filter: blur(22px);
+            pointer-events: none;
+        }
+
+        .sw-eyebrow {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #888888;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 0;
+        }
+
+        .dark .sw-eyebrow {
+            color: #9ca3af;
+        }
+
+        .sw-hero-amount {
+            font-size: 2.125rem;
+            font-weight: 800;
+            color: #111111;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            font-variant-numeric: tabular-nums;
+            margin: 0;
+        }
+
+        .dark .sw-hero-amount {
+            color: #f9fafb;
+        }
+
+        .sw-num {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sw-meta-row {
+            display: flex;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 0.5rem 1rem;
-            font-size: 0.8125rem;
-            font-weight: 600;
-            border-radius: 8px;
-            background-color: #111827;
-            color: #ffffff;
-            border: 1px solid transparent;
-            cursor: pointer;
-            transition: background-color 0.15s ease;
+            font-size: 0.875rem;
+            gap: 0.75rem;
         }
 
-        .wallet-btn-primary:hover {
+        .sw-meta-label {
+            color: #666666;
+        }
+
+        .dark .sw-meta-label {
+            color: #9ca3af;
+        }
+
+        .sw-meta-value {
+            font-weight: 700;
+            color: #111111;
+        }
+
+        .dark .sw-meta-value {
+            color: #f3f4f6;
+        }
+
+        /* SEGMENTED NAVIGATION TABS (MATCHING BILLING & PRICING-RATES) */
+        .sw-segmented-tabs {
+            display: inline-flex;
+            flex-wrap: wrap;
+            background-color: #f3f4f6;
+            padding: 0.25rem;
+            border-radius: 12px;
+            align-items: center;
+            gap: 0.25rem;
+            width: fit-content;
+            max-width: 100%;
+        }
+
+        .dark .sw-segmented-tabs {
             background-color: #1f2937;
         }
 
-        .dark .wallet-btn-primary {
-            background-color: #f9fafb;
+        .sw-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.125rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background-color: transparent;
+            color: #4b5563;
+            white-space: nowrap;
+        }
+
+        .dark .sw-tab-btn {
+            color: #9ca3af;
+        }
+
+        .sw-tab-btn:hover:not(.active) {
             color: #111827;
         }
 
-        .dark .wallet-btn-primary:hover {
-            background-color: #ffffff;
+        .dark .sw-tab-btn:hover:not(.active) {
+            color: #f3f4f6;
         }
 
-        .wallet-btn-secondary {
+        .sw-tab-btn.active {
+            background-color: #ffffff;
+            color: #d97706;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark .sw-tab-btn.active {
+            background-color: #111827;
+            color: #fbbf24;
+        }
+
+        /* BUTTONS */
+        .sw-primary-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            padding: 0.5rem 1rem;
-            font-size: 0.8125rem;
-            font-weight: 600;
-            border-radius: 8px;
+            gap: 0.5rem;
+            border: none;
+            background-color: #f59e0b;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.875rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s ease, opacity 0.2s ease;
+            box-shadow: 0 4px 6px rgba(245, 158, 11, 0.18);
+            white-space: nowrap;
+        }
+
+        .sw-primary-btn:hover:not(:disabled) {
+            background-color: #d97706;
+            color: #ffffff;
+        }
+
+        .sw-primary-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .sw-dark-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: none;
+            background-color: #111827;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.875rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .sw-dark-btn:hover {
+            background-color: #1f2937;
+            color: #ffffff;
+        }
+
+        .dark .sw-dark-btn {
+            background-color: #f59e0b;
+            color: #ffffff;
+        }
+
+        .sw-secondary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
             border: 1px solid #d1d5db;
             background-color: #ffffff;
             color: #374151;
+            font-weight: 600;
+            font-size: 0.8125rem;
+            padding: 0.625rem 1rem;
+            border-radius: 10px;
             cursor: pointer;
+            text-decoration: none;
             transition: all 0.15s ease;
+            white-space: nowrap;
         }
 
-        .wallet-btn-secondary:hover {
+        .sw-secondary-btn:hover {
             background-color: #f9fafb;
             border-color: #9ca3af;
         }
 
-        .dark .wallet-btn-secondary {
+        .dark .sw-secondary-btn {
             background-color: #1f2937;
             border-color: #374151;
             color: #d1d5db;
         }
 
-        .dark .wallet-btn-secondary:hover {
-            background-color: #273142;
-            color: #ffffff;
-        }
-
-        /* PILLS & BADGES */
-        .wallet-badge {
+        /* BADGES & PILLS */
+        .sw-status-pill {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            padding: 2px 8px;
-            border-radius: 6px;
+            gap: 0.375rem;
+            padding: 0.125rem 0.625rem;
+            border-radius: 9999px;
             font-size: 0.75rem;
+            font-weight: 600;
+            color: #065f46;
+            background-color: #ecfdf5;
+        }
+
+        .dark .sw-status-pill {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: #6ee7b7;
+        }
+
+        .sw-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.1875rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.725rem;
             font-weight: 600;
             background-color: #f3f4f6;
             color: #374151;
         }
 
-        .dark .wallet-badge {
+        .dark .sw-chip {
             background-color: #1f2937;
             color: #d1d5db;
         }
 
-        .wallet-badge-success {
+        .sw-chip-amber {
+            background-color: #fef3c7;
+            color: #b45309;
+        }
+
+        .dark .sw-chip-amber {
+            background-color: rgba(245, 158, 11, 0.18);
+            color: #fbbf24;
+        }
+
+        .sw-chip-green {
             background-color: #ecfdf5;
             color: #065f46;
         }
 
-        .dark .wallet-badge-success {
-            background-color: #064e3b;
-            color: #a7f3d0;
+        .dark .sw-chip-green {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: #6ee7b7;
         }
 
-        .wallet-badge-warning {
-            background-color: #fffbeb;
-            color: #92400e;
-        }
-
-        .dark .wallet-badge-warning {
-            background-color: #78350f;
-            color: #fde68a;
-        }
-
-        .wallet-badge-danger {
+        .sw-chip-danger {
             background-color: #fef2f2;
             color: #991b1b;
         }
 
-        .dark .wallet-badge-danger {
-            background-color: #7f1d1d;
-            color: #fecaca;
+        .dark .sw-chip-danger {
+            background-color: rgba(239, 68, 68, 0.18);
+            color: #fca5a5;
         }
 
-        /* DATA TABLES */
-        .wallet-table-wrap {
-            overflow-x: auto;
-            border: 1px solid #e5e7eb;
-            border-radius: 10px;
-        }
-
-        .dark .wallet-table-wrap {
-            border-color: #1f2937;
-        }
-
-        .wallet-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.8125rem;
-            text-align: left;
-        }
-
-        .wallet-table th {
+        /* SUB-TILES & VIRTUAL ACCOUNT */
+        .sw-tile {
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
             background-color: #f9fafb;
-            color: #4b5563;
-            font-weight: 600;
-            padding: 0.75rem 1rem;
-            border-bottom: 1px solid #e5e7eb;
-            white-space: nowrap;
+            border: 1px solid #f3f4f6;
         }
 
-        .dark .wallet-table th {
-            background-color: #111827;
-            color: #9ca3af;
-            border-bottom-color: #1f2937;
+        .dark .sw-tile {
+            background-color: #1f2937;
+            border-color: #374151;
         }
 
-        .wallet-table td {
-            padding: 0.875rem 1rem;
-            border-bottom: 1px solid #f3f4f6;
-            color: #1f2937;
-            white-space: nowrap;
+        .sw-tile-amber {
+            border-color: rgba(245, 158, 11, 0.35);
+            background-color: #fffbeb;
         }
 
-        .dark .wallet-table td {
-            border-bottom-color: #1f2937;
-            color: #e5e7eb;
+        .dark .sw-tile-amber {
+            background-color: rgba(245, 158, 11, 0.08);
+            border-color: rgba(245, 158, 11, 0.35);
         }
 
-        .wallet-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .wallet-table tr:hover td {
-            background-color: #f9fafb;
-        }
-
-        .dark .wallet-table tr:hover td {
-            background-color: #172033;
-        }
-
-        /* MODAL STYLES */
-        .wallet-modal-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background-color: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-        }
-
-        .wallet-modal-box {
-            background-color: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 16px;
-            width: 100%;
-            max-width: 480px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .dark .wallet-modal-box {
-            background-color: #111827;
-            border-color: #1f2937;
-        }
-
-        .wallet-input {
+        /* INPUTS & PRESET CHIPS */
+        .sw-input {
             width: 100%;
             padding: 0.625rem 0.875rem;
             font-size: 0.875rem;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            background-color: #ffffff;
+            font-weight: 500;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            background-color: #f9fafb;
             color: #111827;
             box-sizing: border-box;
             outline: none;
-            transition: border-color 0.15s ease;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
         }
 
-        .wallet-input:focus {
-            border-color: #111827;
-            box-shadow: 0 0 0 1px #111827;
+        .sw-input:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+            background-color: #ffffff;
         }
 
-        .dark .wallet-input {
+        .dark .sw-input {
             background-color: #1f2937;
             border-color: #374151;
-            color: #ffffff;
+            color: #f9fafb;
         }
 
-        .dark .wallet-input:focus {
-            border-color: #9ca3af;
-            box-shadow: 0 0 0 1px #9ca3af;
+        .dark .sw-input:focus {
+            border-color: #f59e0b;
+            background-color: #111827;
         }
 
-        .wallet-chip-btn {
-            padding: 4px 10px;
+        .sw-preset-btn {
+            padding: 0.375rem 0.75rem;
             font-size: 0.75rem;
             font-weight: 600;
-            border-radius: 6px;
+            border-radius: 8px;
             border: 1px solid #e5e7eb;
             background-color: #f9fafb;
             color: #4b5563;
@@ -344,28 +416,225 @@
             transition: all 0.15s ease;
         }
 
-        .wallet-chip-btn:hover {
-            border-color: #111827;
-            color: #111827;
-            background-color: #ffffff;
+        .sw-preset-btn:hover {
+            border-color: #f59e0b;
+            color: #b45309;
+            background-color: #fffbeb;
         }
 
-        .dark .wallet-chip-btn {
+        .dark .sw-preset-btn {
             background-color: #1f2937;
             border-color: #374151;
-            color: #9ca3af;
+            color: #d1d5db;
         }
 
-        .dark .wallet-chip-btn:hover {
-            border-color: #ffffff;
+        .dark .sw-preset-btn:hover {
+            border-color: #f59e0b;
+            color: #fbbf24;
+            background-color: rgba(245, 158, 11, 0.12);
+        }
+
+        /* RADIO OPTION CARDS FOR POLICY */
+        .sw-policy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .sw-policy-option {
+            border: 1.5px solid #e5e7eb;
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            transition: all 0.15s ease;
+            text-align: left;
+        }
+
+        .sw-policy-option.is-selected {
+            border-color: #f59e0b;
+            background-color: #fffbeb;
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.1);
+        }
+
+        .dark .sw-policy-option {
+            background-color: #1f2937;
+            border-color: #374151;
+        }
+
+        .dark .sw-policy-option.is-selected {
+            border-color: #f59e0b;
+            background-color: rgba(245, 158, 11, 0.1);
+        }
+
+        /* TABLES & RESPONSIVE MOBILE LIST */
+        .sw-desktop-table-wrap {
+            display: none;
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        @media (min-width: 768px) {
+            .sw-desktop-table-wrap {
+                display: block;
+            }
+        }
+
+        .sw-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.875rem;
+        }
+
+        .sw-table th {
+            padding: 0.875rem 1.25rem;
+            background-color: #f9fafb;
+            color: #6b7280;
+            font-size: 0.725rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid #e5e7eb;
+            white-space: nowrap;
+        }
+
+        .dark .sw-table th {
+            background-color: #182234;
+            color: #9ca3af;
+            border-bottom-color: #1f2937;
+        }
+
+        .sw-table td {
+            padding: 0.875rem 1.25rem;
+            border-bottom: 1px solid #f3f4f6;
+            color: #374151;
+            vertical-align: middle;
+        }
+
+        .dark .sw-table td {
+            border-bottom-color: #1f2937;
+            color: #d1d5db;
+        }
+
+        .sw-table tbody tr:hover td {
+            background-color: #f9fafb;
+        }
+
+        .dark .sw-table tbody tr:hover td {
+            background-color: rgba(31, 41, 55, 0.45);
+        }
+
+        .sw-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .sw-mobile-list {
+            display: block;
+        }
+
+        @media (min-width: 768px) {
+            .sw-mobile-list {
+                display: none;
+            }
+        }
+
+        .sw-mobile-item {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid #f3f4f6;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .dark .sw-mobile-item {
+            border-bottom-color: #1f2937;
+        }
+
+        .sw-mobile-item:last-child {
+            border-bottom: none;
+        }
+
+        /* MODALS (MATCHING BILLING PAGE MODAL) */
+        .sw-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            background-color: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(6px);
+        }
+
+        .sw-modal-box {
+            background-color: #ffffff;
+            border-radius: 24px;
+            max-width: 520px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dark .sw-modal-box {
+            background-color: #111827;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .sw-modal-header {
+            padding: 1.5rem 1.75rem;
+            border-bottom: 1px solid #f3f4f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fcfcfc;
+        }
+
+        .dark .sw-modal-header {
+            background-color: #182234;
+            border-bottom-color: #1f2937;
+        }
+
+        .sw-modal-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             color: #ffffff;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
+        }
+
+        .sw-modal-footer {
+            padding: 1.25rem 1.75rem;
+            background-color: #f9fafb;
+            border-top: 1px solid #f3f4f6;
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+
+        .dark .sw-modal-footer {
+            background-color: #182234;
+            border-top-color: #1f2937;
         }
     </style>
 
-    <div 
-        class="wallet-page-wrap"
+    <div
+        class="sw-wrap"
         x-data="{
             activeTab: @entangle('activeTab').live,
+            copied: false,
             init() {
                 const getTabFromHash = () => {
                     const raw = (window.location.hash || '').replace('#', '').trim().toLowerCase();
@@ -408,209 +677,272 @@
             selectTab(tab) {
                 this.activeTab = tab;
                 window.history.pushState(null, '', '#' + tab);
+            },
+            copyAccount(num) {
+                navigator.clipboard.writeText(num);
+                this.copied = true;
+                setTimeout(() => this.copied = false, 1800);
             }
         }"
     >
-        
-        {{-- TOP NAVIGATION TABS --}}
-        <div class="wallet-nav-tabs">
-            <button 
-                type="button" 
-                @click="selectTab('overview')"
-                :class="activeTab === 'overview' ? 'active' : ''"
-                class="wallet-tab-btn {{ $activeTab === 'overview' ? 'active' : '' }}"
-            >
-                <svg style="width: 16px; height: 16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-                </svg>
-                <span>Wallets & Funding</span>
-            </button>
+        {{-- SEGMENTED NAVIGATION TABS (MATCHES BILLING & PRICING-RATES) --}}
+        <div>
+            <div class="sw-segmented-tabs">
+                <button
+                    type="button"
+                    @click="selectTab('overview')"
+                    :class="activeTab === 'overview' ? 'active' : ''"
+                    class="sw-tab-btn {{ $activeTab === 'overview' ? 'active' : '' }}"
+                >
+                    <svg style="width: 16px; height: 16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                    </svg>
+                    <span>Wallets &amp; Funding</span>
+                </button>
 
-            <button 
-                type="button" 
-                @click="selectTab('payouts')"
-                :class="activeTab === 'payouts' ? 'active' : ''"
-                class="wallet-tab-btn {{ $activeTab === 'payouts' ? 'active' : '' }}"
-            >
-                <svg style="width: 16px; height: 16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
-                <span>Profit Withdrawals & Settlement</span>
-            </button>
+                <button
+                    type="button"
+                    @click="selectTab('payouts')"
+                    :class="activeTab === 'payouts' ? 'active' : ''"
+                    class="sw-tab-btn {{ $activeTab === 'payouts' ? 'active' : '' }}"
+                >
+                    <svg style="width: 16px; height: 16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span>Profit Withdrawals &amp; Settlement</span>
+                </button>
 
-            <button 
-                type="button" 
-                @click="selectTab('policy')"
-                :class="activeTab === 'policy' ? 'active' : ''"
-                class="wallet-tab-btn {{ $activeTab === 'policy' ? 'active' : '' }}"
-            >
-                <svg style="width: 16px; height: 16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-                </svg>
-                <span>Customer Funding Fee</span>
-            </button>
+                <button
+                    type="button"
+                    @click="selectTab('policy')"
+                    :class="activeTab === 'policy' ? 'active' : ''"
+                    class="sw-tab-btn {{ $activeTab === 'policy' ? 'active' : '' }}"
+                >
+                    <svg style="width: 16px; height: 16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                    </svg>
+                    <span>Customer Funding Fee</span>
+                </button>
+            </div>
         </div>
 
-        {{-- TAB 1: WALLETS & FUNDING --}}
+        {{-- ======================================================== --}}
+        {{-- TAB 1: WALLETS & FUNDING                                 --}}
+        {{-- ======================================================== --}}
         @if($activeTab === 'overview')
-            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-                
-                {{-- BALANCES GRID --}}
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
-                    
-                    {{-- Operating Balance Card --}}
-                    <div class="wallet-card">
-                        <div style="display: flex; align-items: flex-start; justify-content: space-between;">
-                            <div>
-                                <span class="wallet-badge">Operating Balance</span>
-                                <h3 style="font-size: 1.75rem; font-weight: 700; color: #111827; margin: 0.5rem 0 0.25rem 0;" class="dark:text-white">
-                                    ₦{{ number_format($balance, 2) }}
-                                </h3>
-                                <p style="font-size: 0.75rem; color: #6b7280; margin: 0;">
-                                    Wholesale service execution (VTU, identity lookups, data & bills)
-                                </p>
-                            </div>
-                            <span class="wallet-badge wallet-badge-success">Operational</span>
-                        </div>
-                        <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #f3f4f6; padding-top: 0.75rem; margin-top: 0.25rem;" class="dark:border-gray-800">
-                            <span style="font-size: 0.75rem; color: #6b7280;">Auto-funded via Virtual Bank</span>
-                            <span style="font-size: 0.75rem; font-weight: 600; color: #111827;" class="dark:text-white">Main Wallet</span>
-                        </div>
-                    </div>
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
 
-                    {{-- Profit Wallet Card --}}
-                    <div class="wallet-card">
-                        <div style="display: flex; align-items: flex-start; justify-content: space-between;">
-                            <div>
-                                <span class="wallet-badge wallet-badge-success">Store Profit Margin</span>
-                                <h3 style="font-size: 1.75rem; font-weight: 700; color: #111827; margin: 0.5rem 0 0.25rem 0;" class="dark:text-white">
-                                    ₦{{ number_format($profitBalance, 2) }}
-                                </h3>
-                                <p style="font-size: 0.75rem; color: #6b7280; margin: 0;">
-                                    Accumulated profit margins & retail customer markups
-                                </p>
-                            </div>
-                            <button 
-                                type="button" 
-                                wire:click="openWithdrawalModal" 
-                                class="wallet-btn-primary"
-                            >
-                                <span>Withdraw Profit</span>
-                                <span>→</span>
-                            </button>
-                        </div>
-                        <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #f3f4f6; padding-top: 0.75rem; margin-top: 0.25rem;" class="dark:border-gray-800">
-                            <span style="font-size: 0.75rem; color: #6b7280;">Payout Fee: ₦100.00 • Min: ₦1,000.00</span>
-                            <button type="button" @click="selectTab('payouts')" style="background: none; border: none; padding: 0; color: #2563eb; font-size: 0.75rem; font-weight: 600; cursor: pointer;">
-                                View Payouts →
-                            </button>
-                        </div>
-                    </div>
+                {{-- TOP SUMMARY WALLET CARDS (MATCHES BILLING TOP GRID) --}}
+                <div class="sw-grid-2">
+                    {{-- Operating Wallet Card --}}
+                    <div class="sw-card">
+                        <div class="sw-amber-glow"></div>
 
-                </div>
-
-                {{-- VIRTUAL ACCOUNT SECTION --}}
-                <div class="wallet-card">
-                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
                         <div>
-                            <h4 style="font-size: 0.9375rem; font-weight: 700; color: #111827; margin: 0;" class="dark:text-white">
-                                Dedicated Store Virtual Account (Auto-Funding)
-                            </h4>
-                            <p style="font-size: 0.8125rem; color: #6b7280; margin: 0.25rem 0 0 0;">
-                                Transfer funds from any Nigerian banking app. Your Operating Wallet is credited automatically within seconds.
-                            </p>
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+                                <h3 class="sw-eyebrow">Operating Balance</h3>
+                                <span class="sw-status-pill">
+                                    <span style="width: 6px; height: 6px; border-radius: 50%; background-color: #10b981;"></span>
+                                    Operational
+                                </span>
+                            </div>
+
+                            <div style="margin-top: 1rem;">
+                                <div class="sw-hero-amount">₦{{ number_format($balance, 2) }}</div>
+                                <p style="font-size: 0.8125rem; color: #6b7280; margin: 0.5rem 0 0 0;" class="dark:text-gray-400">
+                                    Used automatically for wholesale VTU execution, data bundles, airtime, and identity lookups.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 0.625rem; padding-top: 1rem; border-top: 1px solid #f3f4f6;" class="dark:border-gray-800">
+                            <div class="sw-meta-row">
+                                <span class="sw-meta-label">Wallet Type</span>
+                                <span class="sw-chip sw-chip-amber">Main Vending Float</span>
+                            </div>
+                            <div class="sw-meta-row">
+                                <span class="sw-meta-label">Auto-Funding Channel</span>
+                                <span class="sw-meta-value">{{ $virtualAccount ? $virtualAccount->bank_name : 'Not Setup Yet' }}</span>
+                            </div>
                         </div>
                     </div>
 
-                    @if($virtualAccount)
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; background-color: #f9fafb; padding: 1rem; border-radius: 8px; border: 1px solid #e5e7eb;" class="dark:bg-gray-800 dark:border-gray-700">
-                            <div>
-                                <span style="font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; color: #6b7280;">Bank Name</span>
-                                <div style="font-size: 0.9375rem; font-weight: 700; color: #111827; margin-top: 0.125rem;" class="dark:text-white">
-                                    {{ $virtualAccount->bank_name }}
-                                </div>
+                    {{-- Store Profit Wallet Card --}}
+                    <div class="sw-card">
+                        <div class="sw-amber-glow"></div>
+
+                        <div>
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+                                <h3 class="sw-eyebrow">Store Profit Margin</h3>
+                                <span class="sw-chip sw-chip-green">Withdrawable Profit</span>
                             </div>
-                            <div>
-                                <span style="font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; color: #6b7280;">Account Number</span>
-                                <div style="display: flex; align-items: center; gap: 6px; margin-top: 0.125rem;">
-                                    <span style="font-size: 1.125rem; font-weight: 800; font-family: monospace; color: #111827; letter-spacing: 0.05em;" class="dark:text-white">
-                                        {{ $virtualAccount->account_number }}
-                                    </span>
-                                    <button 
-                                        type="button" 
-                                        onclick="navigator.clipboard.writeText('{{ $virtualAccount->account_number }}'); $tooltip('Copied!', { timeout: 1500 });"
-                                        class="wallet-chip-btn"
-                                        title="Copy Account Number"
-                                    >
-                                        Copy
-                                    </button>
-                                </div>
-                            </div>
-                            <div>
-                                <span style="font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; color: #6b7280;">Account Name</span>
-                                <div style="font-size: 0.875rem; font-weight: 600; color: #111827; margin-top: 0.125rem;" class="dark:text-white">
-                                    {{ $virtualAccount->account_name }}
+
+                            <div style="margin-top: 1rem; display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                                <div>
+                                    <div class="sw-hero-amount">₦{{ number_format($profitBalance, 2) }}</div>
+                                    <p style="font-size: 0.8125rem; color: #6b7280; margin: 0.5rem 0 0 0;" class="dark:text-gray-400">
+                                        Accumulated profit margins &amp; retail customer markups.
+                                    </p>
                                 </div>
                             </div>
                         </div>
-                    @else
-                        <div style="background-color: #f9fafb; border: 1px dashed #d1d5db; border-radius: 8px; padding: 1.25rem; text-align: center;" class="dark:bg-gray-800 dark:border-gray-700">
-                            <p style="font-size: 0.8125rem; color: #4b5563; margin-bottom: 0.75rem;" class="dark:text-gray-300">
-                                You have not generated a dedicated virtual bank account for instant store auto-funding yet.
-                            </p>
-                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; max-width: 480px; margin: 0 auto;">
-                                <select wire:model.live="kycType" class="wallet-input" style="width: auto;">
-                                    <option value="nin">National Identity (NIN)</option>
-                                    <option value="bvn">Bank Verification (BVN)</option>
-                                </select>
-                                <input type="text" wire:model="kycNumber" placeholder="11-digit KYC Number" class="wallet-input" style="flex: 1; min-width: 140px;" />
-                                <button type="button" wire:click="generateVirtualAccount" class="wallet-btn-primary">
-                                    Generate Account
+
+                        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid #f3f4f6;" class="dark:border-gray-800">
+                            <div style="font-size: 0.8125rem; color: #6b7280;" class="dark:text-gray-400">
+                                Fee: <strong style="color: #111827;" class="dark:text-white">₦{{ number_format($payoutFee, 0) }}</strong> · Min: <strong style="color: #111827;" class="dark:text-white">₦{{ number_format($minWithdrawal, 0) }}</strong>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <button type="button" @click="selectTab('payouts')" class="sw-secondary-btn">
+                                    View Payouts
+                                </button>
+                                <button type="button" wire:click="openWithdrawalModal" class="sw-primary-btn">
+                                    Withdraw Profit &rarr;
                                 </button>
                             </div>
                         </div>
-                    @endif
+                    </div>
                 </div>
 
-                {{-- RECENT TRANSACTIONS TABLE --}}
-                <div class="wallet-card">
-                    <div style="display: flex; align-items: center; justify-content: space-between;">
-                        <h4 style="font-size: 0.9375rem; font-weight: 700; color: #111827; margin: 0;" class="dark:text-white">
-                            Recent Operating Transactions
-                        </h4>
-                        <span style="font-size: 0.75rem; color: #6b7280;">Latest 15 events</span>
+                {{-- VIRTUAL ACCOUNT CARD --}}
+                <div class="sw-panel">
+                    <div class="sw-panel-header">
+                        <div>
+                            <h3 style="font-size: 1rem; font-weight: 800; color: #111827; margin: 0;" class="dark:text-white">
+                                Dedicated Store Virtual Account
+                            </h3>
+                            <p style="font-size: 0.8125rem; color: #6b7280; margin: 0.25rem 0 0 0;" class="dark:text-gray-400">
+                                Transfer from any Nigerian banking app to credit your Operating Balance automatically within seconds.
+                            </p>
+                        </div>
+                        @if($virtualAccount)
+                            <span class="sw-status-pill">
+                                <span style="width: 6px; height: 6px; border-radius: 50%; background-color: #10b981;"></span>
+                                Instant Auto-Credit Active
+                            </span>
+                        @else
+                            <span class="sw-chip sw-chip-amber">Setup Required</span>
+                        @endif
+                    </div>
+
+                    <div style="padding: 1.5rem;">
+                        @if($virtualAccount)
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+                                <div class="sw-tile">
+                                    <span class="sw-eyebrow">Bank Name</span>
+                                    <div style="font-size: 1rem; font-weight: 700; color: #111827; margin-top: 0.375rem;" class="dark:text-white">
+                                        {{ $virtualAccount->bank_name }}
+                                    </div>
+                                </div>
+
+                                <div class="sw-tile sw-tile-amber">
+                                    <span class="sw-eyebrow" style="color: #b45309;">Account Number</span>
+                                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.375rem;">
+                                        <span class="sw-num dark:text-white" style="font-size: 1.25rem; font-weight: 800; color: #111827; letter-spacing: 0.04em;">
+                                            {{ $virtualAccount->account_number }}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            @click="copyAccount('{{ $virtualAccount->account_number }}')"
+                                            class="sw-preset-btn"
+                                            title="Copy Account Number"
+                                        >
+                                            <span x-show="!copied">Copy</span>
+                                            <span x-show="copied" style="color: #059669;">Copied ✓</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="sw-tile">
+                                    <span class="sw-eyebrow">Account Name</span>
+                                    <div style="font-size: 0.9375rem; font-weight: 700; color: #111827; margin-top: 0.375rem;" class="dark:text-white">
+                                        {{ $virtualAccount->account_name }}
+                                    </div>
+                                </div>
+                            </div>
+                        @else
+                            <div class="sw-tile" style="border-style: dashed; text-align: center; padding: 1.75rem;">
+                                <p style="font-size: 0.875rem; color: #4b5563; margin: 0 auto 1rem auto; max-width: 520px;" class="dark:text-gray-300">
+                                    Generate your dedicated virtual bank account using your NIN or BVN to unlock instant store wallet auto-funding.
+                                </p>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.625rem; justify-content: center; max-width: 540px; margin: 0 auto;">
+                                    <select wire:model.live="kycType" class="sw-input" style="width: auto;">
+                                        <option value="nin">National Identity (NIN)</option>
+                                        <option value="bvn">Bank Verification (BVN)</option>
+                                    </select>
+                                    <input
+                                        type="text"
+                                        maxlength="11"
+                                        wire:model="kycNumber"
+                                        placeholder="11-digit KYC Number"
+                                        class="sw-input"
+                                        style="flex: 1; min-width: 170px;"
+                                    />
+                                    <button type="button" wire:click="generateVirtualAccount" wire:loading.attr="disabled" class="sw-primary-btn">
+                                        <span wire:loading.remove wire:target="generateVirtualAccount">Generate Account</span>
+                                        <span wire:loading wire:target="generateVirtualAccount">Creating...</span>
+                                    </button>
+                                </div>
+                                @error('kycNumber')
+                                    <div style="font-size: 0.75rem; color: #dc2626; margin-top: 0.5rem;">{{ $message }}</div>
+                                @enderror
+                                @error('phone')
+                                    <div style="font-size: 0.75rem; color: #dc2626; margin-top: 0.25rem;">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        @endif
+                    </div>
+                </div>
+
+                {{-- RECENT OPERATING TRANSACTIONS --}}
+                <div class="sw-panel">
+                    <div class="sw-panel-header">
+                        <div>
+                            <h3 style="font-size: 1rem; font-weight: 800; color: #111827; margin: 0;" class="dark:text-white">
+                                Recent Operating Transactions
+                            </h3>
+                            <p style="font-size: 0.8125rem; color: #6b7280; margin: 0.25rem 0 0 0;" class="dark:text-gray-400">
+                                Latest wallet credits, wholesale debits, and auto-refunds on your main wallet.
+                            </p>
+                        </div>
+                        <span class="sw-chip">Latest 15 Events</span>
                     </div>
 
                     @if($transactions->isEmpty())
-                        <div style="text-align: center; padding: 2rem 1rem; color: #6b7280; font-size: 0.8125rem;">
-                            No recent transactions found on the operating wallet.
+                        <div style="text-align: center; padding: 3rem 1rem; color: #6b7280; font-size: 0.875rem;">
+                            No recent transactions found on the operating wallet yet.
                         </div>
                     @else
-                        <div class="wallet-table-wrap">
-                            <table class="wallet-table">
+                        <div class="sw-desktop-table-wrap">
+                            <table class="sw-table">
                                 <thead>
                                     <tr>
                                         <th>Date</th>
                                         <th>Reference</th>
                                         <th>Description</th>
                                         <th>Type</th>
-                                        <th>Amount</th>
+                                        <th style="text-align: right;">Amount</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach($transactions as $txn)
                                         <tr>
-                                            <td style="color: #6b7280;">{{ $txn->created_at->format('M d, Y H:i') }}</td>
-                                            <td style="font-family: monospace; font-weight: 600;">{{ $txn->reference ?? '—' }}</td>
-                                            <td>{{ $txn->description ?? 'Wallet Transaction' }}</td>
+                                            <td style="color: #6b7280; font-size: 0.8125rem; white-space: nowrap;">
+                                                {{ $txn->created_at->format('M d, Y · H:i') }}
+                                            </td>
+                                            <td class="sw-num" style="font-weight: 600; font-size: 0.8125rem;">
+                                                {{ $txn->reference ?? '—' }}
+                                            </td>
+                                            <td style="font-weight: 500; color: #111827;" class="dark:text-gray-200">
+                                                {{ $txn->description ?? 'Wallet Transaction' }}
+                                            </td>
                                             <td>
                                                 @if($txn->type === 'credit')
-                                                    <span class="wallet-badge wallet-badge-success">Credit</span>
+                                                    <span class="sw-chip sw-chip-green">Credit</span>
                                                 @else
-                                                    <span class="wallet-badge wallet-badge-danger">Debit</span>
+                                                    <span class="sw-chip sw-chip-danger">Debit</span>
                                                 @endif
                                             </td>
-                                            <td style="font-weight: 700; color: {{ $txn->type === 'credit' ? '#059669' : '#111827' }};">
+                                            <td class="sw-num dark:text-white" style="text-align: right; font-weight: 700; color: {{ $txn->type === 'credit' ? '#059669' : '#111827' }};">
                                                 {{ $txn->type === 'credit' ? '+' : '-' }}₦{{ number_format($txn->amount, 2) }}
                                             </td>
                                         </tr>
@@ -618,113 +950,136 @@
                                 </tbody>
                             </table>
                         </div>
+
+                        <div class="sw-mobile-list">
+                            @foreach($transactions as $txn)
+                                <div class="sw-mobile-item">
+                                    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem;">
+                                        <div style="font-weight: 600; font-size: 0.875rem; color: #111827;" class="dark:text-white">
+                                            {{ $txn->description ?? 'Wallet Transaction' }}
+                                        </div>
+                                        <span class="sw-num" style="font-weight: 700; font-size: 0.875rem; white-space: nowrap; color: {{ $txn->type === 'credit' ? '#059669' : '#111827' }};">
+                                            {{ $txn->type === 'credit' ? '+' : '-' }}₦{{ number_format($txn->amount, 2) }}
+                                        </span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; color: #6b7280;">
+                                        <span class="sw-num">{{ $txn->reference ?? '—' }}</span>
+                                        <span>{{ $txn->created_at->format('M d, H:i') }}</span>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
                     @endif
                 </div>
 
             </div>
         @endif
 
-        {{-- TAB 2: PROFIT WITHDRAWALS & SETTLEMENT --}}
+        {{-- ======================================================== --}}
+        {{-- TAB 2: PROFIT WITHDRAWALS & SETTLEMENT                   --}}
+        {{-- ======================================================== --}}
         @if($activeTab === 'payouts')
-            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-                
-                {{-- TOP SUMMARY GRID --}}
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
-                    
-                    {{-- Profit Payout Action Card --}}
-                    <div class="wallet-card">
-                        <span class="wallet-badge wallet-badge-success">Store Profit Balance</span>
-                        <div style="display: flex; align-items: baseline; gap: 0.5rem; margin-top: 0.25rem;">
-                            <h3 style="font-size: 1.75rem; font-weight: 700; color: #111827; margin: 0;" class="dark:text-white">
-                                ₦{{ number_format($profitBalance, 2) }}
-                            </h3>
-                        </div>
-                        <p style="font-size: 0.75rem; color: #6b7280; margin: 0;">
-                            Net profit accrued from retail customer transactions and markups.
-                        </p>
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
 
-                        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 0.5rem; border-top: 1px solid #f3f4f6;" class="dark:border-gray-800">
-                            <span style="font-size: 0.75rem; color: #6b7280;">Min: ₦1,000.00 • Fee: ₦100.00</span>
-                            <button 
-                                type="button" 
-                                wire:click="openWithdrawalModal" 
-                                class="wallet-btn-primary"
-                            >
-                                <span>Request Payout</span>
-                                <span>→</span>
+                <div class="sw-grid-2">
+                    {{-- Profit Balance Payout Card --}}
+                    <div class="sw-card">
+                        <div class="sw-amber-glow"></div>
+
+                        <div>
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+                                <h3 class="sw-eyebrow">Store Profit Balance</h3>
+                                <span class="sw-chip sw-chip-green">Available to Withdraw</span>
+                            </div>
+
+                            <div style="margin-top: 1rem;">
+                                <div class="sw-hero-amount">₦{{ number_format($profitBalance, 2) }}</div>
+                                <p style="font-size: 0.8125rem; color: #6b7280; margin: 0.5rem 0 0 0;" class="dark:text-gray-400">
+                                    Net profit accrued from retail customer transactions and service markups.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid #f3f4f6;" class="dark:border-gray-800">
+                            <span style="font-size: 0.8125rem; color: #6b7280;" class="dark:text-gray-400">
+                                Min: <strong style="color: #111827;" class="dark:text-white">₦{{ number_format($minWithdrawal, 2) }}</strong> · Fee: <strong style="color: #111827;" class="dark:text-white">₦{{ number_format($payoutFee, 2) }}</strong>
+                            </span>
+                            <button type="button" wire:click="openWithdrawalModal" class="sw-primary-btn">
+                                Request Payout &rarr;
                             </button>
                         </div>
                     </div>
 
-                    {{-- Settlement Bank Card --}}
-                    <div class="wallet-card">
-                        <div style="display: flex; align-items: center; justify-content: space-between;">
-                            <span class="wallet-badge">Settlement Destination</span>
-                            @if($settlement)
-                                @if($settlement->status === 'approved')
-                                    <span class="wallet-badge wallet-badge-success">Verified & Active</span>
-                                @elseif($settlement->status === 'pending')
-                                    <span class="wallet-badge wallet-badge-warning">Pending Approval</span>
+                    {{-- Settlement Destination Card --}}
+                    <div class="sw-card">
+                        <div>
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+                                <h3 class="sw-eyebrow">Settlement Destination</h3>
+                                @if($settlement)
+                                    @if($settlement->status === 'approved')
+                                        <span class="sw-status-pill">
+                                            <span style="width: 6px; height: 6px; border-radius: 50%; background-color: #10b981;"></span>
+                                            Verified &amp; Active
+                                        </span>
+                                    @elseif($settlement->status === 'pending')
+                                        <span class="sw-chip sw-chip-amber">Pending Approval</span>
+                                    @else
+                                        <span class="sw-chip sw-chip-danger">Rejected</span>
+                                    @endif
                                 @else
-                                    <span class="wallet-badge wallet-badge-danger">Rejected</span>
+                                    <span class="sw-chip sw-chip-amber">Not Configured</span>
                                 @endif
+                            </div>
+
+                            @if($settlement)
+                                <div class="sw-tile" style="margin-top: 1rem;">
+                                    <div style="font-size: 1rem; font-weight: 800; color: #111827;" class="dark:text-white">
+                                        {{ $settlement->bank_name }}
+                                    </div>
+                                    <div class="sw-num" style="font-size: 1.125rem; font-weight: 700; color: #d97706; margin-top: 0.25rem; letter-spacing: 0.03em;">
+                                        {{ $settlement->account_number }}
+                                    </div>
+                                    <div style="font-size: 0.8125rem; color: #6b7280; margin-top: 0.25rem;" class="dark:text-gray-400">
+                                        {{ $settlement->account_name }}
+                                    </div>
+                                </div>
                             @else
-                                <span class="wallet-badge wallet-badge-warning">Not Configured</span>
+                                <p style="font-size: 0.875rem; color: #6b7280; margin: 1rem 0 0 0;" class="dark:text-gray-400">
+                                    Link your Nigerian commercial bank account to receive verified profit payouts.
+                                </p>
                             @endif
                         </div>
 
-                        @if($settlement)
-                            <div>
-                                <div style="font-size: 1rem; font-weight: 700; color: #111827;" class="dark:text-white">
-                                    {{ $settlement->bank_name }}
-                                </div>
-                                <div style="font-size: 0.875rem; font-family: monospace; font-weight: 600; color: #4b5563; margin-top: 2px;" class="dark:text-gray-300">
-                                    {{ $settlement->account_number }}
-                                </div>
-                                <div style="font-size: 0.75rem; color: #6b7280; margin-top: 2px;">
-                                    {{ $settlement->account_name }}
-                                </div>
-                            </div>
-                        @else
-                            <p style="font-size: 0.8125rem; color: #6b7280; margin: 0;">
-                                Add your Nigerian commercial bank account to receive automatic or approved profit payouts.
-                            </p>
-                        @endif
-
-                        <div style="display: flex; justify-content: flex-end; padding-top: 0.5rem; border-top: 1px solid #f3f4f6;" class="dark:border-gray-800">
-                            <button 
-                                type="button" 
-                                wire:click="openSettlementModal" 
-                                class="wallet-btn-secondary"
-                                style="font-size: 0.75rem; padding: 0.375rem 0.75rem;"
-                            >
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid #f3f4f6;" class="dark:border-gray-800">
+                            <span style="font-size: 0.75rem; color: #6b7280;">Owner verification required on edits</span>
+                            <button type="button" wire:click="openSettlementModal" class="sw-secondary-btn">
                                 {{ $settlement ? 'Update Bank Account' : 'Add Bank Account' }}
                             </button>
                         </div>
                     </div>
-
                 </div>
 
-                {{-- PAYOUT REQUESTS HISTORY TABLE --}}
-                <div class="wallet-card">
-                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                {{-- PAYOUT HISTORY PANEL --}}
+                <div class="sw-panel">
+                    <div class="sw-panel-header">
                         <div>
-                            <h4 style="font-size: 0.9375rem; font-weight: 700; color: #111827; margin: 0;" class="dark:text-white">
+                            <h3 style="font-size: 1rem; font-weight: 800; color: #111827; margin: 0;" class="dark:text-white">
                                 Profit Payout History
-                            </h4>
-                            <p style="font-size: 0.75rem; color: #6b7280; margin: 0.25rem 0 0 0;">
-                                Log of all requested withdrawals to your settlement bank account.
+                            </h3>
+                            <p style="font-size: 0.8125rem; color: #6b7280; margin: 0.25rem 0 0 0;" class="dark:text-gray-400">
+                                Complete log of withdrawals requested to your settlement bank account.
                             </p>
                         </div>
+                        <span class="sw-chip">{{ $withdrawals->count() }} {{ \Illuminate\Support\Str::plural('Payout', $withdrawals->count()) }}</span>
                     </div>
 
                     @if($withdrawals->isEmpty())
-                        <div style="text-align: center; padding: 2.5rem 1rem; color: #6b7280; font-size: 0.8125rem;">
+                        <div style="text-align: center; padding: 3rem 1rem; color: #6b7280; font-size: 0.875rem;">
                             No profit withdrawals requested yet. When you request a payout, it will appear here.
                         </div>
                     @else
-                        <div class="wallet-table-wrap">
-                            <table class="wallet-table">
+                        <div class="sw-desktop-table-wrap">
+                            <table class="sw-table">
                                 <thead>
                                     <tr>
                                         <th>Date</th>
@@ -739,26 +1094,26 @@
                                 <tbody>
                                     @foreach($withdrawals as $w)
                                         <tr>
-                                            <td style="color: #6b7280;">{{ $w->created_at->format('M d, Y H:i') }}</td>
-                                            <td style="font-family: monospace; font-weight: 600;">{{ $w->reference }}</td>
-                                            <td style="font-weight: 600;">₦{{ number_format($w->amount, 2) }}</td>
-                                            <td style="color: #ef4444;">-₦{{ number_format($w->fee ?? 100, 2) }}</td>
-                                            <td style="font-weight: 700; color: #059669;">
+                                            <td style="color: #6b7280; font-size: 0.8125rem; white-space: nowrap;">
+                                                {{ $w->created_at->format('M d, Y · H:i') }}
+                                            </td>
+                                            <td class="sw-num" style="font-weight: 600; font-size: 0.8125rem;">{{ $w->reference }}</td>
+                                            <td class="sw-num" style="font-weight: 600;">₦{{ number_format($w->amount, 2) }}</td>
+                                            <td class="sw-num" style="color: #dc2626;">-₦{{ number_format($w->fee ?? 100, 2) }}</td>
+                                            <td class="sw-num" style="font-weight: 700; color: #059669;">
                                                 ₦{{ number_format($w->net_amount ?? max(0, $w->amount - 100), 2) }}
                                             </td>
                                             <td>
-                                                <div style="font-weight: 500;">{{ $w->bank_name }}</div>
-                                                <div style="font-size: 0.6875rem; color: #6b7280; font-family: monospace;">{{ $w->account_number }}</div>
+                                                <div style="font-weight: 600; color: #111827;" class="dark:text-white">{{ $w->bank_name }}</div>
+                                                <div class="sw-num" style="font-size: 0.75rem; color: #6b7280;">{{ $w->account_number }}</div>
                                             </td>
                                             <td>
-                                                @if($w->status === 'completed')
-                                                    <span class="wallet-badge wallet-badge-success">Completed</span>
-                                                @elseif($w->status === 'approved')
-                                                    <span class="wallet-badge wallet-badge-success">Approved</span>
+                                                @if($w->status === 'completed' || $w->status === 'approved')
+                                                    <span class="sw-chip sw-chip-green">{{ ucfirst($w->status) }}</span>
                                                 @elseif($w->status === 'rejected')
-                                                    <span class="wallet-badge wallet-badge-danger">Rejected</span>
+                                                    <span class="sw-chip sw-chip-danger">Rejected</span>
                                                 @else
-                                                    <span class="wallet-badge wallet-badge-warning">Pending</span>
+                                                    <span class="sw-chip sw-chip-amber">Pending</span>
                                                 @endif
                                             </td>
                                         </tr>
@@ -766,113 +1121,179 @@
                                 </tbody>
                             </table>
                         </div>
+
+                        <div class="sw-mobile-list">
+                            @foreach($withdrawals as $w)
+                                <div class="sw-mobile-item">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                                        <span class="sw-num" style="font-weight: 700; font-size: 0.9375rem; color: #059669;">
+                                            ₦{{ number_format($w->net_amount ?? max(0, $w->amount - 100), 2) }}
+                                        </span>
+                                        @if($w->status === 'completed' || $w->status === 'approved')
+                                            <span class="sw-chip sw-chip-green">{{ ucfirst($w->status) }}</span>
+                                        @elseif($w->status === 'rejected')
+                                            <span class="sw-chip sw-chip-danger">Rejected</span>
+                                        @else
+                                            <span class="sw-chip sw-chip-amber">Pending</span>
+                                        @endif
+                                    </div>
+                                    <div style="font-size: 0.8125rem; color: #374151;" class="dark:text-gray-300">
+                                        {{ $w->bank_name }} · <span class="sw-num">{{ $w->account_number }}</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: #6b7280;">
+                                        <span class="sw-num">{{ $w->reference }}</span>
+                                        <span>{{ $w->created_at->format('M d, Y') }}</span>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
                     @endif
                 </div>
 
             </div>
         @endif
 
-        {{-- TAB 3: CUSTOMER FUNDING FEE POLICY --}}
+        {{-- ======================================================== --}}
+        {{-- TAB 3: CUSTOMER FUNDING FEE POLICY                       --}}
+        {{-- ======================================================== --}}
         @if($activeTab === 'policy')
-            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-                
-                {{-- OVERVIEW & PLATFORM FEE TRANSPARENCY CARDS --}}
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
-                    
-                    {{-- Platform Gateway Cost Card --}}
-                    <div class="wallet-card">
-                        <div style="display: flex; align-items: center; justify-content: space-between;">
-                            <span class="wallet-badge">Platform Base Gateway Fee</span>
-                            <span class="wallet-badge wallet-badge-warning">Cost to Store</span>
-                        </div>
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+
+                {{-- OVERVIEW CARDS --}}
+                <div class="sw-grid-2">
+                    <div class="sw-card">
                         <div>
-                            <h3 style="font-size: 1.5rem; font-weight: 700; color: #111827; margin: 0.25rem 0;" class="dark:text-white">
-                                {{ $this->getPlatformFeePercent() }}% <span style="font-size: 0.875rem; font-weight: 500; color: #6b7280;">(Max ₦{{ number_format($this->getPlatformFeeCap(), 2) }})</span>
-                            </h3>
-                            <p style="font-size: 0.75rem; color: #6b7280; margin: 0;">
-                                The standard processing fee charged by our banking infrastructure provider on incoming customer virtual account deposits.
-                            </p>
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+                                <h3 class="sw-eyebrow">Platform Base Gateway Fee</h3>
+                                <span class="sw-chip sw-chip-amber">Cost to Store</span>
+                            </div>
+
+                            <div style="margin-top: 1rem;">
+                                <div class="sw-hero-amount" style="font-size: 1.75rem;">
+                                    {{ $this->getPlatformFeePercent() }}%
+                                    <span style="font-size: 0.9375rem; font-weight: 500; color: #6b7280;">
+                                        (Cap ₦{{ number_format($this->getPlatformFeeCap(), 2) }})
+                                    </span>
+                                </div>
+                                <p style="font-size: 0.8125rem; color: #6b7280; margin: 0.5rem 0 0 0;" class="dark:text-gray-400">
+                                    Standard processing fee charged by our banking infrastructure provider on incoming customer virtual account deposits.
+                                </p>
+                            </div>
                         </div>
-                        <div style="border-top: 1px solid #f3f4f6; padding-top: 0.5rem; font-size: 0.75rem; color: #6b7280;" class="dark:border-gray-800">
-                            Capped at ₦{{ number_format($this->getPlatformFeeCap(), 0) }} for high-volume deposits.
+
+                        <div style="padding-top: 1rem; border-top: 1px solid #f3f4f6; font-size: 0.8125rem; color: #6b7280;" class="dark:border-gray-800 dark:text-gray-400">
+                            Capped at ₦{{ number_format($this->getPlatformFeeCap(), 0) }} on large deposits.
                         </div>
                     </div>
 
-                    {{-- Current Store Policy Card --}}
-                    <div class="wallet-card">
-                        <div style="display: flex; align-items: center; justify-content: space-between;">
-                            <span class="wallet-badge">Your Active Customer Policy</span>
-                            @if($customerFeeType === 'free')
-                                <span class="wallet-badge wallet-badge-danger">Store Pays Fee</span>
-                            @elseif($customerFeeType === 'percentage' && $customerFeeAmount == $this->getPlatformFeePercent() && $customerFeeCap == $this->getPlatformFeeCap())
-                                <span class="wallet-badge wallet-badge-success">Standard Protected</span>
-                            @elseif($customerFeeType === 'percentage' && $customerFeeAmount > $this->getPlatformFeePercent())
-                                <span class="wallet-badge wallet-badge-success">Profitable Markup</span>
-                            @else
-                                <span class="wallet-badge">Custom Config</span>
-                            @endif
-                        </div>
+                    <div class="sw-card">
+                        <div class="sw-amber-glow"></div>
+
                         <div>
-                            <h3 style="font-size: 1.5rem; font-weight: 700; color: #111827; margin: 0.25rem 0;" class="dark:text-white">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+                                <h3 class="sw-eyebrow">Your Active Customer Policy</h3>
                                 @if($customerFeeType === 'free')
-                                    0% (Free Funding)
-                                @elseif($customerFeeType === 'flat')
-                                    ₦{{ number_format($customerFeeAmount, 2) }} Flat Fee
+                                    <span class="sw-chip sw-chip-danger">Store Pays Fee</span>
+                                @elseif($customerFeeType === 'percentage' && $customerFeeAmount == $this->getPlatformFeePercent() && $customerFeeCap == $this->getPlatformFeeCap())
+                                    <span class="sw-status-pill">Standard Protected</span>
+                                @elseif($customerFeeType === 'percentage' && $customerFeeAmount > $this->getPlatformFeePercent())
+                                    <span class="sw-status-pill">Profitable Markup</span>
                                 @else
-                                    {{ $customerFeeAmount }}% <span style="font-size: 0.875rem; font-weight: 500; color: #6b7280;">(Max ₦{{ number_format($customerFeeCap, 2) }})</span>
+                                    <span class="sw-chip sw-chip-amber">Custom Config</span>
                                 @endif
-                            </h3>
-                            <p style="font-size: 0.75rem; color: #6b7280; margin: 0;">
-                                @if($customerFeeType === 'free')
-                                    Your store absorbs all gateway fees from your Operating Balance. Customers receive 100% of their deposit.
-                                @elseif($customerFeeType === 'flat')
-                                    Customers pay a fixed ₦{{ number_format($customerFeeAmount, 2) }} charge per bank transfer regardless of the amount.
-                                @else
-                                    Customers pay a {{ $customerFeeAmount }}% transfer fee (maximum ₦{{ number_format($customerFeeCap, 2) }}).
-                                @endif
-                            </p>
+                            </div>
+
+                            <div style="margin-top: 1rem;">
+                                <div class="sw-hero-amount" style="font-size: 1.75rem;">
+                                    @if($customerFeeType === 'free')
+                                        0% (Free Funding)
+                                    @elseif($customerFeeType === 'flat')
+                                        ₦{{ number_format($customerFeeAmount, 2) }} Flat
+                                    @else
+                                        {{ $customerFeeAmount }}%
+                                        <span style="font-size: 0.9375rem; font-weight: 500; color: #6b7280;">
+                                            (Cap ₦{{ number_format($customerFeeCap, 2) }})
+                                        </span>
+                                    @endif
+                                </div>
+                                <p style="font-size: 0.8125rem; color: #6b7280; margin: 0.5rem 0 0 0;" class="dark:text-gray-400">
+                                    @if($customerFeeType === 'free')
+                                        Your store absorbs all gateway fees from your Operating Balance. Customers receive 100% of their deposit.
+                                    @elseif($customerFeeType === 'flat')
+                                        Customers pay a fixed ₦{{ number_format($customerFeeAmount, 2) }} charge per bank transfer.
+                                    @else
+                                        Customers pay a {{ $customerFeeAmount }}% transfer fee (maximum ₦{{ number_format($customerFeeCap, 2) }}).
+                                    @endif
+                                </p>
+                            </div>
                         </div>
-                        <div style="border-top: 1px solid #f3f4f6; padding-top: 0.5rem; font-size: 0.75rem; color: #6b7280;" class="dark:border-gray-800">
-                            Visible to your customers on their storefront funding screen.
+
+                        <div style="padding-top: 1rem; border-top: 1px solid #f3f4f6; font-size: 0.8125rem; color: #6b7280;" class="dark:border-gray-800 dark:text-gray-400">
+                            Visible to customers on their storefront funding screen.
                         </div>
                     </div>
-
                 </div>
 
-                {{-- INFO ALERT --}}
-                <div style="background-color: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 1rem 1.25rem; display: flex; align-items: flex-start; gap: 0.75rem;" class="dark:bg-blue-950/40 dark:border-blue-900">
-                    <svg style="width: 20px; height: 20px; color: #2563eb; flex-shrink: 0; margin-top: 2px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                {{-- INFO BANNER (AMBER-ALIGNED) --}}
+                <div class="sw-card" style="flex-direction: row; align-items: flex-start; gap: 0.875rem; padding: 1.125rem 1.5rem; background-color: #fffbeb; border-color: rgba(245, 158, 11, 0.35);">
+                    <svg style="width: 20px; height: 20px; color: #d97706; flex-shrink: 0; margin-top: 2px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <div style="font-size: 0.8125rem; color: #1e40af; line-height: 1.5;" class="dark:text-blue-300">
-                        <strong style="font-weight: 700;">Platform Default (1% capped at ₦1,000):</strong>
-                        We automatically configure your customer funding fee to match the platform's base gateway cost (1% capped at ₦1,000). This guarantees that your business never loses money when retail customers deposit funds into their wallets.
+                    <div style="font-size: 0.8125rem; color: #92400e; line-height: 1.5;">
+                        <strong>Platform Default (1% capped at ₦1,000):</strong>
+                        Matching the platform's base gateway cost guarantees your business never loses money when retail customers deposit funds into their wallets. Setting a higher rate credits the surplus directly to your Store Profit Wallet.
                     </div>
                 </div>
 
-                {{-- SETTINGS FORM CARD --}}
-                <div class="wallet-card">
-                    <div>
-                        <h4 style="font-size: 0.9375rem; font-weight: 700; color: #111827; margin: 0;" class="dark:text-white">
-                            Configure Customer Funding Fee Policy
-                        </h4>
-                        <p style="font-size: 0.8125rem; color: #6b7280; margin: 0.25rem 0 0 0;">
-                            Choose how gateway processing charges are handled on your store.
-                        </p>
+                {{-- SETTINGS FORM PANEL --}}
+                <div class="sw-panel">
+                    <div class="sw-panel-header">
+                        <div>
+                            <h3 style="font-size: 1rem; font-weight: 800; color: #111827; margin: 0;" class="dark:text-white">
+                                Configure Customer Funding Fee Policy
+                            </h3>
+                            <p style="font-size: 0.8125rem; color: #6b7280; margin: 0.25rem 0 0 0;" class="dark:text-gray-400">
+                                Choose how gateway processing charges are handled on your storefront.
+                            </p>
+                        </div>
                     </div>
 
-                    <div style="display: flex; flex-direction: column; gap: 1.125rem; max-width: 580px; margin-top: 0.5rem;">
+                    <div style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; max-width: 720px;">
                         <div>
-                            <label style="display: block; font-size: 0.8125rem; font-weight: 600; color: #374151; margin-bottom: 0.375rem;" class="dark:text-gray-300">
-                                Fee Policy Type
-                            </label>
-                            <select wire:model.live="customerFeeType" class="wallet-input">
-                                <option value="percentage">Percentage Fee with Maximum Cap (Recommended - Platform Standard)</option>
-                                <option value="flat">Flat Fee per Funding Deposit (Fixed ₦ Amount)</option>
-                                <option value="free">Free (Store absorbs all gateway charges)</option>
-                            </select>
+                            <label class="sw-eyebrow" style="display: block; margin-bottom: 0.625rem;">Fee Policy Mode</label>
+                            <div class="sw-policy-grid">
+                                <label class="sw-policy-option {{ $customerFeeType === 'percentage' ? 'is-selected' : '' }}">
+                                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                                        <span style="font-size: 0.875rem; font-weight: 700; color: {{ $customerFeeType === 'percentage' ? '#b45309' : '#111827' }};" class="dark:text-white">
+                                            Percentage (%)
+                                        </span>
+                                        <input type="radio" wire:model.live="customerFeeType" value="percentage" style="accent-color: #f59e0b;" />
+                                    </div>
+                                    <span style="font-size: 0.75rem; color: #6b7280;" class="dark:text-gray-400">Recommended standard with cap</span>
+                                </label>
+
+                                <label class="sw-policy-option {{ $customerFeeType === 'flat' ? 'is-selected' : '' }}">
+                                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                                        <span style="font-size: 0.875rem; font-weight: 700; color: {{ $customerFeeType === 'flat' ? '#b45309' : '#111827' }};" class="dark:text-white">
+                                            Flat Fee (₦)
+                                        </span>
+                                        <input type="radio" wire:model.live="customerFeeType" value="flat" style="accent-color: #f59e0b;" />
+                                    </div>
+                                    <span style="font-size: 0.75rem; color: #6b7280;" class="dark:text-gray-400">Fixed amount per deposit</span>
+                                </label>
+
+                                <label class="sw-policy-option {{ $customerFeeType === 'free' ? 'is-selected' : '' }}">
+                                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                                        <span style="font-size: 0.875rem; font-weight: 700; color: {{ $customerFeeType === 'free' ? '#b45309' : '#111827' }};" class="dark:text-white">
+                                            Free (0%)
+                                        </span>
+                                        <input type="radio" wire:model.live="customerFeeType" value="free" style="accent-color: #f59e0b;" />
+                                    </div>
+                                    <span style="font-size: 0.75rem; color: #6b7280;" class="dark:text-gray-400">Store absorbs gateway fees</span>
+                                </label>
+                            </div>
                             @error('customerFeeType')
-                                <span style="display: block; font-size: 0.75rem; color: #ef4444; margin-top: 0.25rem;">{{ $message }}</span>
+                                <span style="display: block; font-size: 0.75rem; color: #dc2626; margin-top: 0.375rem;">{{ $message }}</span>
                             @enderror
                         </div>
 
@@ -881,72 +1302,72 @@
                                 <label style="display: block; font-size: 0.8125rem; font-weight: 600; color: #374151; margin-bottom: 0.375rem;" class="dark:text-gray-300">
                                     Flat Fee Amount (₦)
                                 </label>
-                                <input type="number" step="0.01" min="0" wire:model="customerFeeAmount" class="wallet-input" placeholder="e.g. 50" />
-                                <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 0.5rem;">
-                                    <button type="button" wire:click="$set('customerFeeAmount', 50.0)" class="wallet-chip-btn">₦50.00</button>
-                                    <button type="button" wire:click="$set('customerFeeAmount', 100.0)" class="wallet-chip-btn">₦100.00</button>
-                                    <button type="button" wire:click="$set('customerFeeAmount', 150.0)" class="wallet-chip-btn">₦150.00</button>
-                                    <button type="button" wire:click="$set('customerFeeAmount', 200.0)" class="wallet-chip-btn">₦200.00</button>
+                                <input type="number" step="0.01" min="0" wire:model="customerFeeAmount" class="sw-input" style="max-width: 320px;" placeholder="e.g. 50" />
+                                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.625rem;">
+                                    <button type="button" wire:click="$set('customerFeeAmount', 50.0)" class="sw-preset-btn">₦50.00</button>
+                                    <button type="button" wire:click="$set('customerFeeAmount', 100.0)" class="sw-preset-btn">₦100.00</button>
+                                    <button type="button" wire:click="$set('customerFeeAmount', 150.0)" class="sw-preset-btn">₦150.00</button>
+                                    <button type="button" wire:click="$set('customerFeeAmount', 200.0)" class="sw-preset-btn">₦200.00</button>
                                 </div>
                                 @error('customerFeeAmount')
-                                    <span style="display: block; font-size: 0.75rem; color: #ef4444; margin-top: 0.25rem;">{{ $message }}</span>
+                                    <span style="display: block; font-size: 0.75rem; color: #dc2626; margin-top: 0.375rem;">{{ $message }}</span>
                                 @enderror
                             </div>
                         @elseif($customerFeeType === 'percentage')
                             <div>
-                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
                                     <div>
                                         <label style="display: block; font-size: 0.8125rem; font-weight: 600; color: #374151; margin-bottom: 0.375rem;" class="dark:text-gray-300">
                                             Fee Percentage (%)
                                         </label>
-                                        <input type="number" step="0.01" min="0" max="100" wire:model="customerFeeAmount" class="wallet-input" placeholder="e.g. 1.0" />
+                                        <input type="number" step="0.01" min="0" max="100" wire:model="customerFeeAmount" class="sw-input" placeholder="e.g. 1.0" />
                                         @error('customerFeeAmount')
-                                            <span style="display: block; font-size: 0.75rem; color: #ef4444; margin-top: 0.25rem;">{{ $message }}</span>
+                                            <span style="display: block; font-size: 0.75rem; color: #dc2626; margin-top: 0.375rem;">{{ $message }}</span>
                                         @enderror
                                     </div>
                                     <div>
                                         <label style="display: block; font-size: 0.8125rem; font-weight: 600; color: #374151; margin-bottom: 0.375rem;" class="dark:text-gray-300">
                                             Maximum Cap (₦)
                                         </label>
-                                        <input type="number" step="0.01" min="0" wire:model="customerFeeCap" class="wallet-input" placeholder="e.g. 1000" />
+                                        <input type="number" step="0.01" min="0" wire:model="customerFeeCap" class="sw-input" placeholder="e.g. 1000" />
                                         @error('customerFeeCap')
-                                            <span style="display: block; font-size: 0.75rem; color: #ef4444; margin-top: 0.25rem;">{{ $message }}</span>
+                                            <span style="display: block; font-size: 0.75rem; color: #dc2626; margin-top: 0.375rem;">{{ $message }}</span>
                                         @enderror
                                     </div>
                                 </div>
-                                <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 0.5rem;">
-                                    <button type="button" wire:click="$set('customerFeeAmount', 1.0); $set('customerFeeCap', 1000.0);" class="wallet-chip-btn">
-                                        1.0% (Cap ₦1,000) • Platform Standard
+                                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem;">
+                                    <button type="button" wire:click="$set('customerFeeAmount', 1.0); $set('customerFeeCap', 1000.0);" class="sw-preset-btn">
+                                        1.0% (Cap ₦1,000) · Platform Standard
                                     </button>
-                                    <button type="button" wire:click="$set('customerFeeAmount', 1.5); $set('customerFeeCap', 1500.0);" class="wallet-chip-btn">
-                                        1.5% (Cap ₦1,500) • +0.5% Store Profit
+                                    <button type="button" wire:click="$set('customerFeeAmount', 1.5); $set('customerFeeCap', 1500.0);" class="sw-preset-btn">
+                                        1.5% (Cap ₦1,500) · +0.5% Store Profit
                                     </button>
-                                    <button type="button" wire:click="$set('customerFeeAmount', 2.0); $set('customerFeeCap', 2000.0);" class="wallet-chip-btn">
-                                        2.0% (Cap ₦2,000) • +1.0% Store Profit
+                                    <button type="button" wire:click="$set('customerFeeAmount', 2.0); $set('customerFeeCap', 2000.0);" class="sw-preset-btn">
+                                        2.0% (Cap ₦2,000) · +1.0% Store Profit
                                     </button>
                                 </div>
                             </div>
                         @else
-                            <div style="background-color: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 0.875rem 1rem; color: #991b1b; font-size: 0.8125rem;" class="dark:bg-red-950/40 dark:border-red-900 dark:text-red-300">
-                                <strong>Caution:</strong> When set to Free, your customers are credited 100% of their deposit, and your store absorbs the 1% platform fee (capped at ₦1,000) from your Operating Balance on every deposit.
+                            <div style="background-color: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 0.875rem 1rem; color: #991b1b; font-size: 0.8125rem;" class="dark:bg-red-950/40 dark:border-red-900 dark:text-red-300">
+                                <strong>Caution:</strong> When set to Free, customers receive 100% of their deposit and your store absorbs the 1% platform fee (capped at ₦1,000) from your Operating Balance on every deposit.
                             </div>
                         @endif
 
                         <div style="display: flex; align-items: center; gap: 0.75rem; padding-top: 0.5rem; flex-wrap: wrap;">
-                            <button 
-                                type="button" 
-                                wire:click="saveFundingFeeSettings" 
+                            <button
+                                type="button"
+                                wire:click="saveFundingFeeSettings"
                                 wire:loading.attr="disabled"
-                                class="wallet-btn-primary"
+                                class="sw-primary-btn"
                             >
                                 <span wire:loading.remove wire:target="saveFundingFeeSettings">Save Policy Changes</span>
                                 <span wire:loading wire:target="saveFundingFeeSettings">Saving...</span>
                             </button>
 
-                            <button 
-                                type="button" 
-                                wire:click="resetToPlatformDefault" 
-                                class="wallet-btn-secondary"
+                            <button
+                                type="button"
+                                wire:click="resetToPlatformDefault"
+                                class="sw-secondary-btn"
                             >
                                 Reset to Platform Default (1% Cap ₦1,000)
                             </button>
@@ -955,125 +1376,71 @@
                 </div>
 
                 {{-- FREQUENTLY ASKED QUESTIONS (FAQ) --}}
-                <div class="wallet-card">
-                    <div>
-                        <h4 style="font-size: 0.9375rem; font-weight: 700; color: #111827; margin: 0;" class="dark:text-white">
-                            Frequently Asked Questions (FAQ)
-                        </h4>
-                        <p style="font-size: 0.8125rem; color: #6b7280; margin: 0.25rem 0 0 0;">
-                            Everything you need to know about customer wallet deposits and funding fees.
-                        </p>
+                <div class="sw-panel">
+                    <div class="sw-panel-header">
+                        <div>
+                            <h3 style="font-size: 1rem; font-weight: 800; color: #111827; margin: 0;" class="dark:text-white">
+                                Frequently Asked Questions
+                            </h3>
+                            <p style="font-size: 0.8125rem; color: #6b7280; margin: 0.25rem 0 0 0;" class="dark:text-gray-400">
+                                Everything you need to know about customer wallet deposits and funding fees.
+                            </p>
+                        </div>
                     </div>
 
-                    <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem;" x-data="{ openFaq: null }">
-                        
-                        {{-- FAQ 1 --}}
-                        <div style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.875rem 1rem; background-color: #f9fafb;" class="dark:border-gray-800 dark:bg-gray-800/50">
-                            <button 
-                                type="button" 
-                                @click="openFaq = openFaq === 1 ? null : 1" 
-                                style="width: 100%; display: flex; align-items: center; justify-content: space-between; background: none; border: none; padding: 0; text-align: left; cursor: pointer;"
-                            >
-                                <span style="font-size: 0.875rem; font-weight: 600; color: #111827;" class="dark:text-white">
-                                    What is the Customer Funding Fee?
-                                </span>
-                                <span style="font-size: 1.125rem; line-height: 1; color: #6b7280;" x-text="openFaq === 1 ? '−' : '+'"></span>
-                            </button>
-                            <div x-show="openFaq === 1" x-collapse style="margin-top: 0.5rem; font-size: 0.8125rem; line-height: 1.5; color: #4b5563;" class="dark:text-gray-300">
-                                When your end-customers fund their virtual wallets via bank transfer, the banking gateway provider charges a transaction processing fee. This setting allows you to choose whether your store absorbs this fee from your operating balance or passes it through to the customer during deposit.
-                            </div>
-                        </div>
+                    <div style="padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;" x-data="{ openFaq: null }">
+                        @php
+                            $faqs = [
+                                [
+                                    'id' => 1,
+                                    'q' => 'What is the Customer Funding Fee?',
+                                    'a' => 'When your end-customers fund their virtual wallets via bank transfer, the banking gateway provider charges a transaction processing fee. This setting lets you decide whether your store absorbs the fee or passes it through to customers during deposit.',
+                                ],
+                                [
+                                    'id' => 2,
+                                    'q' => 'What fee does AffanHub charge my store?',
+                                    'a' => 'AffanHub\'s payment gateway charges 1% per deposit, capped at ₦1,000.00. For example: ₦2,000 deposit = ₦20.00 fee; ₦10,000 deposit = ₦100.00 fee; ₦200,000 deposit = ₦1,000.00 (capped).',
+                                ],
+                                [
+                                    'id' => 3,
+                                    'q' => 'Why was my store automatically set to 1% capped at ₦1,000?',
+                                    'a' => 'Aligning your deposit policy with the platform\'s standard 1% fee (capped at ₦1,000) protects your business finances so you never accidentally absorb gateway charges out of pocket.',
+                                ],
+                                [
+                                    'id' => 4,
+                                    'q' => 'Can I change my policy back to Free or Flat Fee?',
+                                    'a' => 'Yes, you have full control. If you choose Free, customers pay ₦0 and your store Operating Balance covers the 1% gateway fee. If you choose Flat Fee, customers pay a fixed Naira amount per deposit.',
+                                ],
+                                [
+                                    'id' => 5,
+                                    'q' => 'Can I earn extra profit from customer deposits?',
+                                    'a' => 'Yes! If you set a fee above 1% (for example 1.5% with a ₦1,500 cap), 1.0% covers the bank gateway and the remaining 0.5% surplus is credited directly to your Store Profit Wallet.',
+                                ],
+                                [
+                                    'id' => 6,
+                                    'q' => 'What does the Maximum Fee Cap do?',
+                                    'a' => 'The cap protects high-value depositors from excessive fees. On a ₦500,000 transfer with a ₦1,000 cap, the fee stops at ₦1,000 rather than ₦5,000.',
+                                ],
+                            ];
+                        @endphp
 
-                        {{-- FAQ 2 --}}
-                        <div style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.875rem 1rem; background-color: #f9fafb;" class="dark:border-gray-800 dark:bg-gray-800/50">
-                            <button 
-                                type="button" 
-                                @click="openFaq = openFaq === 2 ? null : 2" 
-                                style="width: 100%; display: flex; align-items: center; justify-content: space-between; background: none; border: none; padding: 0; text-align: left; cursor: pointer;"
-                            >
-                                <span style="font-size: 0.875rem; font-weight: 600; color: #111827;" class="dark:text-white">
-                                    What fee does AffanHub charge my store?
-                                </span>
-                                <span style="font-size: 1.125rem; line-height: 1; color: #6b7280;" x-text="openFaq === 2 ? '−' : '+'"></span>
-                            </button>
-                            <div x-show="openFaq === 2" x-collapse style="margin-top: 0.5rem; font-size: 0.8125rem; line-height: 1.5; color: #4b5563;" class="dark:text-gray-300">
-                                AffanHub's payment gateway charges exactly <strong>1% per deposit, capped at ₦1,000.00</strong>.
-                                <ul style="margin: 0.5rem 0 0 1.25rem; padding: 0; list-style-type: disc;">
-                                    <li>On a <strong>₦2,000</strong> deposit: the fee is <strong>₦20.00</strong>.</li>
-                                    <li>On a <strong>₦10,000</strong> deposit: the fee is <strong>₦100.00</strong>.</li>
-                                    <li>On a <strong>₦200,000</strong> deposit: 1% would be ₦2,000, but because of the cap, the fee is only <strong>₦1,000.00</strong>.</li>
-                                </ul>
+                        @foreach($faqs as $faq)
+                            <div class="sw-tile" style="padding: 0.875rem 1.125rem;">
+                                <button
+                                    type="button"
+                                    @click="openFaq = openFaq === {{ $faq['id'] }} ? null : {{ $faq['id'] }}"
+                                    style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; background: none; border: none; padding: 0; text-align: left; cursor: pointer;"
+                                >
+                                    <span style="font-size: 0.875rem; font-weight: 700; color: #111827;" class="dark:text-white">
+                                        {{ $faq['q'] }}
+                                    </span>
+                                    <span style="font-size: 1.125rem; line-height: 1; font-weight: 700; color: #d97706;" x-text="openFaq === {{ $faq['id'] }} ? '−' : '+'"></span>
+                                </button>
+                                <div x-show="openFaq === {{ $faq['id'] }}" x-collapse style="margin-top: 0.625rem; font-size: 0.8125rem; line-height: 1.55; color: #4b5563;" class="dark:text-gray-300">
+                                    {{ $faq['a'] }}
+                                </div>
                             </div>
-                        </div>
-
-                        {{-- FAQ 3 --}}
-                        <div style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.875rem 1rem; background-color: #f9fafb;" class="dark:border-gray-800 dark:bg-gray-800/50">
-                            <button 
-                                type="button" 
-                                @click="openFaq = openFaq === 3 ? null : 3" 
-                                style="width: 100%; display: flex; align-items: center; justify-content: space-between; background: none; border: none; padding: 0; text-align: left; cursor: pointer;"
-                            >
-                                <span style="font-size: 0.875rem; font-weight: 600; color: #111827;" class="dark:text-white">
-                                    Why was my store automatically set to 1% capped at ₦1,000?
-                                </span>
-                                <span style="font-size: 1.125rem; line-height: 1; color: #6b7280;" x-text="openFaq === 3 ? '−' : '+'"></span>
-                            </button>
-                            <div x-show="openFaq === 3" x-collapse style="margin-top: 0.5rem; font-size: 0.8125rem; line-height: 1.5; color: #4b5563;" class="dark:text-gray-300">
-                                Previously, store deposit policy defaulted to "Free", which meant merchants were unknowingly absorbing all gateway processing fees whenever their customers funded their accounts. To protect your business finances and eliminate negative balances, the system now automatically aligns your deposit policy with the platform's standard 1% fee (capped at ₦1,000).
-                            </div>
-                        </div>
-
-                        {{-- FAQ 4 --}}
-                        <div style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.875rem 1rem; background-color: #f9fafb;" class="dark:border-gray-800 dark:bg-gray-800/50">
-                            <button 
-                                type="button" 
-                                @click="openFaq = openFaq === 4 ? null : 4" 
-                                style="width: 100%; display: flex; align-items: center; justify-content: space-between; background: none; border: none; padding: 0; text-align: left; cursor: pointer;"
-                            >
-                                <span style="font-size: 0.875rem; font-weight: 600; color: #111827;" class="dark:text-white">
-                                    Can I change my policy back to Free or Flat Fee?
-                                </span>
-                                <span style="font-size: 1.125rem; line-height: 1; color: #6b7280;" x-text="openFaq === 4 ? '−' : '+'"></span>
-                            </button>
-                            <div x-show="openFaq === 4" x-collapse style="margin-top: 0.5rem; font-size: 0.8125rem; line-height: 1.5; color: #4b5563;" class="dark:text-gray-300">
-                                Yes, you have full control over your storefront pricing. If you choose <strong>Free</strong>, your customers will not be charged anything, but your store's Operating Balance will pay the 1% platform fee. If you choose <strong>Flat Fee</strong>, a fixed amount (e.g. ₦50 or ₦100) will be deducted on every deposit regardless of size.
-                            </div>
-                        </div>
-
-                        {{-- FAQ 5 --}}
-                        <div style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.875rem 1rem; background-color: #f9fafb;" class="dark:border-gray-800 dark:bg-gray-800/50">
-                            <button 
-                                type="button" 
-                                @click="openFaq = openFaq === 5 ? null : 5" 
-                                style="width: 100%; display: flex; align-items: center; justify-content: space-between; background: none; border: none; padding: 0; text-align: left; cursor: pointer;"
-                            >
-                                <span style="font-size: 0.875rem; font-weight: 600; color: #111827;" class="dark:text-white">
-                                    Can I earn extra profit from customer deposits?
-                                </span>
-                                <span style="font-size: 1.125rem; line-height: 1; color: #6b7280;" x-text="openFaq === 5 ? '−' : '+'"></span>
-                            </button>
-                            <div x-show="openFaq === 5" x-collapse style="margin-top: 0.5rem; font-size: 0.8125rem; line-height: 1.5; color: #4b5563;" class="dark:text-gray-300">
-                                Yes! If you set your customer fee higher than the 1% platform fee (for example, 1.5% with a ₦1,500 cap), the 1.0% platform fee covers the bank gateway, and the remaining <strong>0.5% surplus is automatically credited straight to your Store Profit Wallet</strong> as pure profit.
-                            </div>
-                        </div>
-
-                        {{-- FAQ 6 --}}
-                        <div style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.875rem 1rem; background-color: #f9fafb;" class="dark:border-gray-800 dark:bg-gray-800/50">
-                            <button 
-                                type="button" 
-                                @click="openFaq = openFaq === 6 ? null : 6" 
-                                style="width: 100%; display: flex; align-items: center; justify-content: space-between; background: none; border: none; padding: 0; text-align: left; cursor: pointer;"
-                            >
-                                <span style="font-size: 0.875rem; font-weight: 600; color: #111827;" class="dark:text-white">
-                                    What does the Maximum Fee Cap do?
-                                </span>
-                                <span style="font-size: 1.125rem; line-height: 1; color: #6b7280;" x-text="openFaq === 6 ? '−' : '+'"></span>
-                            </button>
-                            <div x-show="openFaq === 6" x-collapse style="margin-top: 0.5rem; font-size: 0.8125rem; line-height: 1.5; color: #4b5563;" class="dark:text-gray-300">
-                                The fee cap protects high-value depositors from excessive fees. For example, without a cap, a customer funding ₦500,000 would be charged ₦5,000. With the ₦1,000 cap, the fee stops at ₦1,000, encouraging your big customers and agents to fund larger amounts without hesitation.
-                            </div>
-                        </div>
-
+                        @endforeach
                     </div>
                 </div>
 
@@ -1082,83 +1449,91 @@
 
     </div>
 
-    {{-- WITHDRAWAL MODAL --}}
+    {{-- ======================================================== --}}
+    {{-- WITHDRAWAL MODAL (MATCHING BILLING MODAL PATTERN)        --}}
+    {{-- ======================================================== --}}
     @if($withdrawalModalOpen)
-        <div class="wallet-modal-overlay">
-            <div class="wallet-modal-box">
-                
-                {{-- Header --}}
-                <div style="display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem; border-bottom: 1px solid #e5e7eb;" class="dark:border-gray-800">
-                    <div>
-                        <h3 style="font-size: 1rem; font-weight: 700; color: #111827; margin: 0;" class="dark:text-white">
-                            Withdraw Store Profit
-                        </h3>
-                        <p style="font-size: 0.75rem; color: #6b7280; margin: 0.125rem 0 0 0;">
-                            Transfer profit balance to your commercial bank.
-                        </p>
+        <div
+            class="sw-modal-overlay"
+            x-data
+            @keydown.escape.window="$wire.closeWithdrawalModal()"
+        >
+            <div class="sw-modal-box">
+                <div class="sw-modal-header">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <div class="sw-modal-icon">
+                            <svg style="width: 20px; height: 20px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.0625rem; font-weight: 800; color: #111827; margin: 0;" class="dark:text-white">
+                                Withdraw Store Profit
+                            </h3>
+                            <p style="font-size: 0.8125rem; color: #6b7280; margin: 0.125rem 0 0 0;" class="dark:text-gray-400">
+                                Transfer profit balance to your verified settlement bank.
+                            </p>
+                        </div>
                     </div>
-                    <button type="button" wire:click="closeWithdrawalModal" style="background: none; border: none; font-size: 1.25rem; line-height: 1; color: #9ca3af; cursor: pointer;">
+                    <button type="button" wire:click="closeWithdrawalModal" style="background: transparent; border: none; font-size: 1.5rem; line-height: 1; color: #9ca3af; cursor: pointer; padding: 0.25rem;">
                         &times;
                     </button>
                 </div>
 
-                {{-- Body --}}
-                <div style="padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
-                    
-                    {{-- Balance Display --}}
-                    <div style="background-color: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.875rem 1rem; display: flex; align-items: center; justify-content: space-between;" class="dark:bg-gray-800 dark:border-gray-700">
-                        <span style="font-size: 0.8125rem; color: #6b7280;">Available Profit Balance</span>
-                        <span style="font-size: 1.125rem; font-weight: 700; color: #111827;" class="dark:text-white">
+                <div style="padding: 1.5rem 1.75rem; display: flex; flex-direction: column; gap: 1.125rem;">
+                    <div class="sw-tile" style="display: flex; align-items: center; justify-content: space-between;">
+                        <span style="font-size: 0.875rem; color: #4b5563;" class="dark:text-gray-300">Available Profit Balance</span>
+                        <span class="sw-num" style="font-size: 1.25rem; font-weight: 800; color: #d97706;">
                             ₦{{ number_format($profitBalance, 2) }}
                         </span>
                     </div>
 
-                    {{-- Warning if no bank approved --}}
                     @if(! $settlement || $settlement->status !== 'approved')
-                        <div style="background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 0.875rem 1rem; font-size: 0.8125rem; color: #92400e;" class="dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-300">
-                            <strong>Notice:</strong> 
+                        <div style="background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 0.875rem 1rem; font-size: 0.8125rem; color: #92400e;">
+                            <strong>Notice:</strong>
                             @if(! $settlement)
-                                You have not linked a settlement bank account yet. Please add your bank details before processing a payout.
+                                You have not linked a settlement bank account yet. Please add your bank details before requesting a payout.
                             @else
                                 Your bank account is currently <strong>Pending Super Admin Approval</strong>. You can submit your request once approved.
                             @endif
                         </div>
                     @endif
 
-                    {{-- Amount Input --}}
                     <div>
                         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.375rem;">
                             <label style="font-size: 0.8125rem; font-weight: 600; color: #374151;" class="dark:text-gray-300">
                                 Payout Amount (₦)
                             </label>
                             <span style="font-size: 0.75rem; color: #6b7280;">
-                                Min: ₦1,000.00 • Fee: ₦100.00
+                                Min: ₦{{ number_format($minWithdrawal, 0) }} · Fee: ₦{{ number_format($payoutFee, 0) }}
                             </span>
                         </div>
 
-                        <input 
-                            type="number" 
-                            step="0.01" 
+                        <input
+                            type="number"
+                            step="0.01"
                             min="1000"
-                            wire:model.live="withdrawalAmount" 
-                            placeholder="Enter amount (Min ₦1,000.00)" 
-                            class="wallet-input"
+                            wire:model.live="withdrawalAmount"
+                            placeholder="Enter amount (Min ₦1,000.00)"
+                            class="sw-input"
                         />
 
-                        {{-- Quick preset chips --}}
-                        <div style="display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.5rem;">
-                            <button type="button" wire:click="setWithdrawalAmount(1000)" class="wallet-chip-btn">₦1,000</button>
-                            <button type="button" wire:click="setWithdrawalAmount(5000)" class="wallet-chip-btn">₦5,000</button>
-                            <button type="button" wire:click="setWithdrawalAmount(10000)" class="wallet-chip-btn">₦10,000</button>
+                        @error('withdrawalAmount')
+                            <span style="display: block; font-size: 0.75rem; color: #dc2626; margin-top: 0.375rem;">{{ $message }}</span>
+                        @enderror
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.625rem;">
+                            <button type="button" wire:click="setWithdrawalAmount(1000)" class="sw-preset-btn">₦1,000</button>
+                            <button type="button" wire:click="setWithdrawalAmount(5000)" class="sw-preset-btn">₦5,000</button>
+                            <button type="button" wire:click="setWithdrawalAmount(10000)" class="sw-preset-btn">₦10,000</button>
                             @if($profitBalance > 0)
-                                <button type="button" wire:click="setWithdrawalAmount({{ $profitBalance }})" class="wallet-chip-btn">
+                                <button type="button" wire:click="setWithdrawalAmount({{ $profitBalance }})" class="sw-preset-btn">
                                     All Profit (₦{{ number_format($profitBalance, 2) }})
                                 </button>
                             @endif
                         </div>
                     </div>
 
-                    {{-- Dynamic Breakdown --}}
                     @php
                         $inputVal = (float) ($withdrawalAmount ?? 0);
                         $calcFee = $payoutFee;
@@ -1166,119 +1541,135 @@
                     @endphp
 
                     @if($inputVal > 0)
-                        <div style="background-color: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.875rem 1rem; display: flex; flex-direction: column; gap: 0.375rem; font-size: 0.8125rem;" class="dark:bg-gray-800 dark:border-gray-700">
-                            <div style="display: flex; justify-content: space-between; color: #6b7280;">
-                                <span>Requested Payout:</span>
-                                <span style="font-weight: 600; color: #111827;" class="dark:text-white">₦{{ number_format($inputVal, 2) }}</span>
+                        <div class="sw-tile" style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem;">
+                            <div style="display: flex; justify-content: space-between; color: #4b5563;" class="dark:text-gray-300">
+                                <span>Requested Payout</span>
+                                <span class="sw-num dark:text-white" style="font-weight: 700; color: #111827;">₦{{ number_format($inputVal, 2) }}</span>
                             </div>
-                            <div style="display: flex; justify-content: space-between; color: #ef4444;">
-                                <span>Payout Transfer Fee:</span>
-                                <span>-₦{{ number_format($calcFee, 2) }}</span>
+                            <div style="display: flex; justify-content: space-between; color: #dc2626;">
+                                <span>Payout Transfer Fee</span>
+                                <span class="sw-num">-₦{{ number_format($calcFee, 2) }}</span>
                             </div>
-                            <div style="display: flex; justify-content: space-between; font-weight: 700; color: #059669; border-top: 1px solid #e5e7eb; padding-top: 0.375rem; margin-top: 0.125rem;" class="dark:border-gray-700">
-                                <span>Net Credit to Bank:</span>
-                                <span>₦{{ number_format($calcNet, 2) }}</span>
+                            <div style="display: flex; justify-content: space-between; font-weight: 800; color: #059669; border-top: 1px dashed #d1d5db; padding-top: 0.625rem; margin-top: 0.25rem;" class="dark:border-gray-700">
+                                <span>Net Credit to Bank</span>
+                                <span class="sw-num">₦{{ number_format($calcNet, 2) }}</span>
                             </div>
 
                             @if($inputVal < 1000)
                                 <div style="color: #d97706; font-size: 0.75rem; font-weight: 600; margin-top: 0.25rem;">
-                                    ⚠️ Minimum payout amount is ₦1,000.00.
+                                    Minimum payout amount is ₦1,000.00.
                                 </div>
                             @elseif($inputVal > $profitBalance)
-                                <div style="color: #ef4444; font-size: 0.75rem; font-weight: 600; margin-top: 0.25rem;">
-                                    ⚠️ Amount exceeds your available profit of ₦{{ number_format($profitBalance, 2) }}.
+                                <div style="color: #dc2626; font-size: 0.75rem; font-weight: 600; margin-top: 0.25rem;">
+                                    Amount exceeds your available profit of ₦{{ number_format($profitBalance, 2) }}.
                                 </div>
                             @endif
                         </div>
                     @endif
 
-                    {{-- Destination Account Summary --}}
                     @if($settlement)
-                        <div style="border-top: 1px solid #f3f4f6; padding-top: 0.75rem; font-size: 0.75rem; color: #6b7280;" class="dark:border-gray-800">
-                            Destination: <strong style="color: #111827;" class="dark:text-white">{{ $settlement->account_name }}</strong> ({{ $settlement->bank_name }} - {{ $settlement->account_number }})
+                        <div style="font-size: 0.8125rem; color: #6b7280;" class="dark:text-gray-400">
+                            Destination: <strong style="color: #111827;" class="dark:text-white">{{ $settlement->account_name }}</strong> ({{ $settlement->bank_name }} · <span class="sw-num">{{ $settlement->account_number }}</span>)
                         </div>
                     @endif
-
                 </div>
 
-                {{-- Footer --}}
-                <div style="padding: 1rem 1.5rem; background-color: #f9fafb; border-top: 1px solid #e5e7eb; display: flex; justify-content: flex-end; gap: 0.5rem;" class="dark:bg-gray-800 dark:border-gray-700">
-                    <button type="button" wire:click="closeWithdrawalModal" class="wallet-btn-secondary">
+                <div class="sw-modal-footer">
+                    <button type="button" wire:click="closeWithdrawalModal" class="sw-secondary-btn">
                         Cancel
                     </button>
-                    <button 
-                        type="button" 
-                        wire:click="requestProfitWithdrawal" 
-                        class="wallet-btn-primary"
-                        @if(!$settlement || $settlement->status !== 'approved' || $inputVal < 1000 || $inputVal > $profitBalance) disabled style="opacity: 0.6; cursor: not-allowed;" @endif
+                    <button
+                        type="button"
+                        wire:click="requestProfitWithdrawal"
+                        wire:loading.attr="disabled"
+                        class="sw-primary-btn"
+                        @if(!$settlement || $settlement->status !== 'approved' || $inputVal < 1000 || $inputVal > $profitBalance) disabled @endif
                     >
-                        Confirm & Withdraw
+                        <span wire:loading.remove wire:target="requestProfitWithdrawal">Confirm &amp; Withdraw</span>
+                        <span wire:loading wire:target="requestProfitWithdrawal">Submitting...</span>
                     </button>
                 </div>
-
             </div>
         </div>
     @endif
 
-    {{-- SETTLEMENT ACCOUNT REGISTRATION MODAL --}}
+    {{-- ======================================================== --}}
+    {{-- SETTLEMENT BANK MODAL (MATCHING BILLING MODAL PATTERN)   --}}
+    {{-- ======================================================== --}}
     @if($settlementModalOpen)
-        <div class="wallet-modal-overlay">
-            <div class="wallet-modal-box">
-                
-                {{-- Header --}}
-                <div style="display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem; border-bottom: 1px solid #e5e7eb;" class="dark:border-gray-800">
-                    <div>
-                        <h3 style="font-size: 1rem; font-weight: 700; color: #111827; margin: 0;" class="dark:text-white">
-                            {{ $settlement ? 'Update Settlement Bank' : 'Add Settlement Bank' }}
-                        </h3>
-                        <p style="font-size: 0.75rem; color: #6b7280; margin: 0.125rem 0 0 0;">
-                            Account details will be verified by Super Admins.
-                        </p>
+        <div
+            class="sw-modal-overlay"
+            x-data
+            @keydown.escape.window="$wire.closeSettlementModal()"
+        >
+            <div class="sw-modal-box">
+                <div class="sw-modal-header">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <div class="sw-modal-icon">
+                            <svg style="width: 20px; height: 20px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.0625rem; font-weight: 800; color: #111827; margin: 0;" class="dark:text-white">
+                                {{ $settlement ? 'Update Settlement Bank' : 'Add Settlement Bank' }}
+                            </h3>
+                            <p style="font-size: 0.8125rem; color: #6b7280; margin: 0.125rem 0 0 0;" class="dark:text-gray-400">
+                                Bank details are reviewed and approved by Super Admins.
+                            </p>
+                        </div>
                     </div>
-                    <button type="button" wire:click="closeSettlementModal" style="background: none; border: none; font-size: 1.25rem; line-height: 1; color: #9ca3af; cursor: pointer;">
+                    <button type="button" wire:click="closeSettlementModal" style="background: transparent; border: none; font-size: 1.5rem; line-height: 1; color: #9ca3af; cursor: pointer; padding: 0.25rem;">
                         &times;
                     </button>
                 </div>
 
-                {{-- Body --}}
-                <div style="padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                <div style="padding: 1.5rem 1.75rem; display: flex; flex-direction: column; gap: 1rem;">
                     <div>
                         <label style="display: block; font-size: 0.8125rem; font-weight: 600; color: #374151; margin-bottom: 0.375rem;" class="dark:text-gray-300">
                             Bank Name
                         </label>
-                        <select wire:model="settlementBankName" class="wallet-input">
+                        <select wire:model="settlementBankName" class="sw-input">
                             <option value="">Select your bank...</option>
                             @foreach(\App\Filament\Merchant\Pages\StoreWallet::getNigerianBanks() as $bankKey => $bankLabel)
                                 <option value="{{ $bankKey }}">{{ $bankLabel }}</option>
                             @endforeach
                         </select>
+                        @error('settlementBankName')
+                            <span style="display: block; font-size: 0.75rem; color: #dc2626; margin-top: 0.25rem;">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     <div>
                         <label style="display: block; font-size: 0.8125rem; font-weight: 600; color: #374151; margin-bottom: 0.375rem;" class="dark:text-gray-300">
                             NUBAN Account Number (10 digits)
                         </label>
-                        <input type="text" maxlength="10" wire:model="settlementAccountNumber" placeholder="e.g. 0123456789" class="wallet-input" />
+                        <input type="text" maxlength="10" wire:model="settlementAccountNumber" placeholder="e.g. 0123456789" class="sw-input" />
+                        @error('settlementAccountNumber')
+                            <span style="display: block; font-size: 0.75rem; color: #dc2626; margin-top: 0.25rem;">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     <div>
                         <label style="display: block; font-size: 0.8125rem; font-weight: 600; color: #374151; margin-bottom: 0.375rem;" class="dark:text-gray-300">
                             Account Holder Name (Must match bank records)
                         </label>
-                        <input type="text" wire:model="settlementAccountName" placeholder="e.g. John Doe / Business Name" class="wallet-input" />
+                        <input type="text" wire:model="settlementAccountName" placeholder="e.g. John Doe / Business Name" class="sw-input" />
+                        @error('settlementAccountName')
+                            <span style="display: block; font-size: 0.75rem; color: #dc2626; margin-top: 0.25rem;">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
 
-                {{-- Footer --}}
-                <div style="padding: 1rem 1.5rem; background-color: #f9fafb; border-top: 1px solid #e5e7eb; display: flex; justify-content: flex-end; gap: 0.5rem;" class="dark:bg-gray-800 dark:border-gray-700">
-                    <button type="button" wire:click="closeSettlementModal" class="wallet-btn-secondary">
+                <div class="sw-modal-footer">
+                    <button type="button" wire:click="closeSettlementModal" class="sw-secondary-btn">
                         Cancel
                     </button>
-                    <button type="button" wire:click="saveSettlementAccount" class="wallet-btn-primary">
-                        Save Bank Details
+                    <button type="button" wire:click="saveSettlementAccount" wire:loading.attr="disabled" class="sw-primary-btn">
+                        <span wire:loading.remove wire:target="saveSettlementAccount">Save Bank Details</span>
+                        <span wire:loading wire:target="saveSettlementAccount">Saving...</span>
                     </button>
                 </div>
-
             </div>
         </div>
     @endif

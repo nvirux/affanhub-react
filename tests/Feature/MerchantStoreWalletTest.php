@@ -89,3 +89,23 @@ test('store calculateCustomerDepositFee respects 1% and 1000 cap', function () {
     // 1% of ₦200,000 = ₦2,000, capped at ₦1,000
     expect($this->store->calculateCustomerDepositFee(200000.0))->toBe(1000.0);
 });
+
+test('merchant wallet renders all tabs and modals cleanly', function () {
+    Livewire::test(StoreWallet::class)
+        ->assertSuccessful()
+        ->assertSee('Operating Balance')
+        ->assertSee('Store Profit Margin')
+        ->assertSee('Dedicated Store Virtual Account')
+        ->call('setTab', 'payouts')
+        ->assertSee('Settlement Destination')
+        ->assertSee('Profit Payout History')
+        ->call('openWithdrawalModal')
+        ->assertSee('Withdraw Store Profit')
+        ->call('closeWithdrawalModal')
+        ->call('openSettlementModal')
+        ->assertSee('Add Settlement Bank')
+        ->call('closeSettlementModal')
+        ->call('setTab', 'policy')
+        ->assertSee('Platform Base Gateway Fee')
+        ->assertSee('Configure Customer Funding Fee Policy');
+});
