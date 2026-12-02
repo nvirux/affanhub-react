@@ -1,6 +1,9 @@
 <?php
 
 use App\Filament\Merchant\Pages\WholesaleRates;
+use App\Filament\Merchant\Resources\StoreAirtimeDiscountResource\Pages\ListStoreAirtimeDiscounts;
+use App\Filament\Merchant\Resources\StoreDataPlanResource\Pages\ListStoreDataPlans;
+use App\Filament\Merchant\Resources\StoreSlipResource\Pages\ListStoreSlips;
 use App\Models\DataPlan;
 use App\Models\DataType;
 use App\Models\Network;
@@ -221,4 +224,10 @@ test('enterprise pricing is hidden for starter and pro stores but visible for en
         ->assertSee('Enterprise Rate')
         ->assertSee('208.00')
         ->assertSee('Enterprise VIP Active');
+});
+
+test('merchant pricing resource pages link to pricing-rates without route errors', function () {
+    $this->get(ListStoreDataPlans::getUrl())->assertSuccessful()->assertSee('/pricing-rates?tab=data');
+    $this->get(ListStoreAirtimeDiscounts::getUrl())->assertSuccessful()->assertSee('/pricing-rates?tab=airtime');
+    $this->get(ListStoreSlips::getUrl())->assertSuccessful()->assertSee('/pricing-rates?tab=identity');
 });

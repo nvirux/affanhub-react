@@ -2,6 +2,7 @@
 
 namespace App\Filament\Merchant\Resources\StoreAirtimeDiscountResource\Pages;
 
+use App\Filament\Merchant\Pages\WholesaleRates;
 use App\Filament\Merchant\Resources\StoreAirtimeDiscountResource;
 use App\Models\Network;
 use App\Models\StoreAirtimeDiscount;
@@ -18,13 +19,10 @@ class ListStoreAirtimeDiscounts extends ListRecords
     {
         return [
             Action::make('wholesale_rates')
-                ->label('View Wholesale Rates')
+                ->label('View Pricing & Rates')
                 ->icon('heroicon-o-arrow-top-right-on-square')
                 ->color('gray')
-                ->url(fn () => route('filament.merchant.pages.wholesale-rates', [
-                    'tenant' => Filament::getTenant()->public_id,
-                    'tab' => 'airtime',
-                ])),
+                ->url(fn () => WholesaleRates::getUrl(['tab' => 'airtime'])),
         ];
     }
 

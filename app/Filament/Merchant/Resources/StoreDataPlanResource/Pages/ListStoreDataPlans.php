@@ -2,6 +2,7 @@
 
 namespace App\Filament\Merchant\Resources\StoreDataPlanResource\Pages;
 
+use App\Filament\Merchant\Pages\WholesaleRates;
 use App\Filament\Merchant\Resources\StoreDataPlanResource;
 use App\Models\DataPlan;
 use App\Models\Network;
@@ -20,13 +21,10 @@ class ListStoreDataPlans extends ListRecords
     {
         return [
             Action::make('wholesale_rates')
-                ->label('View Wholesale Rates')
+                ->label('View Pricing & Rates')
                 ->icon('heroicon-o-arrow-top-right-on-square')
                 ->color('gray')
-                ->url(fn () => route('filament.merchant.pages.wholesale-rates', [
-                    'tenant' => Filament::getTenant()->public_id,
-                    'tab' => 'data',
-                ])),
+                ->url(fn () => WholesaleRates::getUrl(['tab' => 'data'])),
         ];
     }
 
