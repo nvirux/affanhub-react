@@ -20,6 +20,7 @@ import NinVerificationController from './NinVerificationController'
 import BvnVerificationController from './BvnVerificationController'
 import ModificationController from './ModificationController'
 import CacController from './CacController'
+import StorefrontController from './StorefrontController'
 import Settings from './Settings'
 const Controllers = {
     HomeController: Object.assign(HomeController, HomeController),
@@ -44,6 +45,7 @@ NinVerificationController: Object.assign(NinVerificationController, NinVerificat
 BvnVerificationController: Object.assign(BvnVerificationController, BvnVerificationController),
 ModificationController: Object.assign(ModificationController, ModificationController),
 CacController: Object.assign(CacController, CacController),
+StorefrontController: Object.assign(StorefrontController, StorefrontController),
 Settings: Object.assign(Settings, Settings),
 }
 

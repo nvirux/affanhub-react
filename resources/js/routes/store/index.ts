@@ -1,7 +1,85 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults, validateParameters } from './../../wayfinder'
 import mobileApp from './mobile-app'
 /**
- * @see routes/tenant.php:121
+* @see \App\Http\Controllers\StorefrontController::brandPreview
+ * @see app/Http/Controllers/StorefrontController.php:89
+ * @route '/brand-preview.png'
+ */
+export const brandPreview = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: brandPreview.url(options),
+    method: 'get',
+})
+
+brandPreview.definition = {
+    methods: ["get","head"],
+    url: '/brand-preview.png',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\StorefrontController::brandPreview
+ * @see app/Http/Controllers/StorefrontController.php:89
+ * @route '/brand-preview.png'
+ */
+brandPreview.url = (options?: RouteQueryOptions) => {
+    return brandPreview.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\StorefrontController::brandPreview
+ * @see app/Http/Controllers/StorefrontController.php:89
+ * @route '/brand-preview.png'
+ */
+brandPreview.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: brandPreview.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\StorefrontController::brandPreview
+ * @see app/Http/Controllers/StorefrontController.php:89
+ * @route '/brand-preview.png'
+ */
+brandPreview.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: brandPreview.url(options),
+    method: 'head',
+})
+
+    /**
+* @see \App\Http\Controllers\StorefrontController::brandPreview
+ * @see app/Http/Controllers/StorefrontController.php:89
+ * @route '/brand-preview.png'
+ */
+    const brandPreviewForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: brandPreview.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\StorefrontController::brandPreview
+ * @see app/Http/Controllers/StorefrontController.php:89
+ * @route '/brand-preview.png'
+ */
+        brandPreviewForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: brandPreview.url(options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\StorefrontController::brandPreview
+ * @see app/Http/Controllers/StorefrontController.php:89
+ * @route '/brand-preview.png'
+ */
+        brandPreviewForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: brandPreview.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    brandPreview.form = brandPreviewForm
+/**
+ * @see routes/tenant.php:126
  * @route '/admin/{any?}'
  */
 export const admin = (args?: { any?: string | number } | [any: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -15,7 +93,7 @@ admin.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/tenant.php:121
+ * @see routes/tenant.php:126
  * @route '/admin/{any?}'
  */
 admin.url = (args?: { any?: string | number } | [any: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -46,7 +124,7 @@ admin.url = (args?: { any?: string | number } | [any: string | number ] | string
 }
 
 /**
- * @see routes/tenant.php:121
+ * @see routes/tenant.php:126
  * @route '/admin/{any?}'
  */
 admin.get = (args?: { any?: string | number } | [any: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -54,7 +132,7 @@ admin.get = (args?: { any?: string | number } | [any: string | number ] | string
     method: 'get',
 })
 /**
- * @see routes/tenant.php:121
+ * @see routes/tenant.php:126
  * @route '/admin/{any?}'
  */
 admin.head = (args?: { any?: string | number } | [any: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -63,7 +141,7 @@ admin.head = (args?: { any?: string | number } | [any: string | number ] | strin
 })
 
     /**
- * @see routes/tenant.php:121
+ * @see routes/tenant.php:126
  * @route '/admin/{any?}'
  */
     const adminForm = (args?: { any?: string | number } | [any: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -72,7 +150,7 @@ admin.head = (args?: { any?: string | number } | [any: string | number ] | strin
     })
 
             /**
- * @see routes/tenant.php:121
+ * @see routes/tenant.php:126
  * @route '/admin/{any?}'
  */
         adminForm.get = (args?: { any?: string | number } | [any: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -80,7 +158,7 @@ admin.head = (args?: { any?: string | number } | [any: string | number ] | strin
             method: 'get',
         })
             /**
- * @see routes/tenant.php:121
+ * @see routes/tenant.php:126
  * @route '/admin/{any?}'
  */
         adminForm.head = (args?: { any?: string | number } | [any: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -96,6 +174,7 @@ admin.head = (args?: { any?: string | number } | [any: string | number ] | strin
     admin.form = adminForm
 const store = {
     mobileApp: Object.assign(mobileApp, mobileApp),
+brandPreview: Object.assign(brandPreview, brandPreview),
 admin: Object.assign(admin, admin),
 }
 
