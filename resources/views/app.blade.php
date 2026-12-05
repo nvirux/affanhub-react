@@ -100,8 +100,14 @@
                         if (!str_starts_with($metaImage, 'http')) {
                             $metaImage = url($metaImage);
                         }
+                    } elseif (tenant('favicon_path') && !str_ends_with(strtolower((string) tenant('favicon_path')), '.svg') && !str_ends_with(strtolower((string) tenant('favicon_path')), '.ico')) {
+                        $metaImage = \Illuminate\Support\Facades\Storage::url(tenant('favicon_path'));
+                        if (!str_starts_with($metaImage, 'http')) {
+                            $metaImage = url($metaImage);
+                        }
                     } else {
-                        $metaImage = url('/affan-icon.png');
+                        $brandHash = substr(md5($storeName . '|' . (tenant('primary_color') ?? '')), 0, 8);
+                        $metaImage = $storeBaseUrl . '/brand-preview.png?v=' . $brandHash;
                     }
                 } else {
                     $metaTitle = config('app.name', 'AffanHub') . ' — Automated Telecom & VTU Reselling Platform';

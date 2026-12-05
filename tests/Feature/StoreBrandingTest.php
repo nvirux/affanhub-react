@@ -346,7 +346,14 @@ test('tenant without custom favicon renders dynamic first-letter svg favicon ins
     expect($view)->toContain('data:image/svg+xml,')
         ->and($view)->toContain(rawurlencode('#F97316'))
         ->and($view)->toContain(rawurlencode('>D<'))
-        ->and($view)->not->toContain('<link rel="icon" href="/affan-icon.png"');
+        ->and($view)->toContain('/brand-preview.png?v=')
+        ->and($view)->not->toContain('<link rel="icon" href="/affan-icon.png"')
+        ->and($view)->not->toContain('property="og:image" content="http://localhost:8000/affan-icon.png"');
+
+    $pngResponse = (new StorefrontController)->brandPreview();
+    expect($pngResponse->getStatusCode())->toBe(200)
+        ->and($pngResponse->headers->get('Content-Type'))->toBe('image/png')
+        ->and(substr($pngResponse->getContent(), 0, 8))->toBe("\x89PNG\r\n\x1a\n");
 
     tenancy()->end();
 });

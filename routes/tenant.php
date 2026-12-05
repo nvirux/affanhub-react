@@ -22,6 +22,7 @@ use App\Http\Controllers\EarnController;
 
 use App\Http\Controllers\MobileAppDownloadController;
 use App\Http\Controllers\ServicesController;
+use App\Http\Controllers\StorefrontController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\VirtualAccountController;
 use App\Http\Controllers\WalletController;
@@ -116,6 +117,10 @@ Route::middleware([
     // Mobile App Direct APK Download on Storefront domain
     Route::get('/app/download', [MobileAppDownloadController::class, 'downloadStorefront'])
         ->name('store.mobile-app.download');
+
+    // Dynamic Store Brand Preview PNG for WhatsApp / Open Graph (when store has no custom logo)
+    Route::get('/brand-preview.png', [StorefrontController::class, 'brandPreview'])
+        ->name('store.brand-preview');
 
     // Merchant Admin Redirect (e.g. store.affanhub.com/admin -> merchant.affanhub.com)
     Route::get('/admin/{any?}', function () {
