@@ -66,7 +66,6 @@ const AUTHENTIC_FAQS: FaqItem[] = [
 
 export default function Home({ merchant_url = 'https://merchant.affanhub.com', proPrice = '₦4,999', faqs = [] }: HomeProps) {
     const displayFaqs = faqs && faqs.length > 0 ? faqs : AUTHENTIC_FAQS;
-    const [selectedSlot, setSelectedSlot] = useState<'mtn' | 'airtel' | 'ikedc' | 'identity'>('mtn');
     const [openFaq, setOpenFaq] = useState<number | null>(0);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [storeSlug, setStoreSlug] = useState('');
@@ -300,7 +299,7 @@ void main(){
                         />
                     </Link>
                     <nav className="nav__links" aria-label="Main">
-                        <a href="#demo">Live Demo</a>
+                        <a href="https://demo.affanhub.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
                         <a href="#pipelines">Pipelines</a>
                         <a href="#statement">Uptime</a>
                         <a href="#prices">Pricing</a>
@@ -330,7 +329,7 @@ void main(){
                 {mobileMenuOpen && (
                     <div className="nav__drawer" role="region" aria-label="Mobile navigation">
                         <nav className="nav__drawer-links" aria-label="Mobile main links">
-                            <a href="#demo" onClick={() => setMobileMenuOpen(false)}>Live Demo</a>
+                            <a href="https://demo.affanhub.com" target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)}>Live Demo</a>
                             <a href="#pipelines" onClick={() => setMobileMenuOpen(false)}>Pipelines</a>
                             <a href="#statement" onClick={() => setMobileMenuOpen(false)}>Uptime</a>
                             <a href="#prices" onClick={() => setMobileMenuOpen(false)}>Pricing</a>
@@ -383,7 +382,7 @@ void main(){
                                     <span>Start for free</span>
                                     <ArrowRight className="btn__arrow" size={16} strokeWidth={2.2} />
                                 </a>
-                                <a className="btn btn--clear" href="#demo">
+                                <a className="btn btn--clear" href="https://demo.affanhub.com" target="_blank" rel="noopener noreferrer">
                                     Explore live demo
                                 </a>
                             </div>
@@ -434,120 +433,7 @@ void main(){
                     </div>
                 </section>
 
-                {/* Section 2: Live Demo Storefront Section */}
-                <section className="section demo-section" id="demo" aria-labelledby="demo-head">
-                    <svg className="demo__decor-dots" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
-                        <pattern id="demo-grid-dots" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
-                            <circle cx="2" cy="2" r="2" />
-                        </pattern>
-                        <rect width="100" height="100" fill="url(#demo-grid-dots)" />
-                    </svg>
-
-                    <div className="container demo__grid">
-                        <div className="demo__text">
-                            <h2 id="demo-head">Experience the customer buying journey</h2>
-                            <p className="lead">
-                                Explore an actual live AffanHub storefront. Test real airtime and data bundle selection, automated Moniepoint virtual bank accounts, and instant wallet top-ups.
-                            </p>
-                            <ul className="facts" style={{ marginTop: 'var(--space-lg)' }}>
-                                <li><span>Branding</span><b>0% AffanHub watermarks or logos</b></li>
-                                <li><span>Checkout</span><b>Automated 5-second customer wallet credit</b></li>
-                                <li><span>Mobile</span><b>100% responsive for smartphones and tablets</b></li>
-                            </ul>
-                            <div className="demo__actions">
-                                <a className="btn" href="https://demo.affanhub.com" target="_blank" rel="noopener noreferrer">
-                                    <span>Open live demo</span>
-                                    <ArrowRight className="btn__arrow" size={16} strokeWidth={2.2} />
-                                </a>
-                                <a className="btn btn--clear" href={`${merchant_url}/register`}>
-                                    Launch yours free
-                                </a>
-                            </div>
-                        </div>
-
-                        {/* Interactive Storefront Dispatch Preview */}
-                        <div className="today-wrap">
-                            <div className="today__plate" aria-hidden="true"></div>
-                            <form className="clear today" onSubmit={(e) => e.preventDefault()} aria-labelledby="today-title">
-                                <div className="today__head">
-                                    <div>
-                                        <p className="today__title" id="today-title">Live Storefront</p>
-                                        <p className="today__date">Real-time order dispatch</p>
-                                    </div>
-                                    <dl className="today__temps">
-                                        <div><dt>Uptime</dt><dd className="num">99.98%</dd></div>
-                                        <div><dt>Latency</dt><dd className="num">1.4s</dd></div>
-                                    </dl>
-                                </div>
-
-                                <fieldset className="slots">
-                                    <legend className="visually-hidden">Pick a package</legend>
-                                    <label className="slot">
-                                        <input
-                                            type="radio"
-                                            name="slot"
-                                            value="mtn"
-                                            checked={selectedSlot === 'mtn'}
-                                            onChange={() => setSelectedSlot('mtn')}
-                                        />
-                                        <span className="slot__time num">1.4s</span>
-                                        <span className="slot__name">MTN SME 5.0 GB<small>Moniepoint virtual account</small></span>
-                                        <span className="slot__left num">₦1,420</span>
-                                    </label>
-                                    <label className="slot">
-                                        <input
-                                            type="radio"
-                                            name="slot"
-                                            value="airtel"
-                                            checked={selectedSlot === 'airtel'}
-                                            onChange={() => setSelectedSlot('airtel')}
-                                        />
-                                        <span className="slot__time num">1.8s</span>
-                                        <span className="slot__name">Airtel Corporate 2.0 GB<small>Direct network gifting</small></span>
-                                        <span className="slot__left num">₦580</span>
-                                    </label>
-                                    <label className="slot">
-                                        <input
-                                            type="radio"
-                                            name="slot"
-                                            value="ikedc"
-                                            checked={selectedSlot === 'ikedc'}
-                                            onChange={() => setSelectedSlot('ikedc')}
-                                        />
-                                        <span className="slot__time num">2.1s</span>
-                                        <span className="slot__name">IKEDC Prepaid Token<small>Prepaid electricity unit</small></span>
-                                        <span className="slot__left num">Instant</span>
-                                    </label>
-                                    <label className="slot">
-                                        <input
-                                            type="radio"
-                                            name="slot"
-                                            value="identity"
-                                            checked={selectedSlot === 'identity'}
-                                            onChange={() => setSelectedSlot('identity')}
-                                        />
-                                        <span className="slot__time num">Instant</span>
-                                        <span className="slot__name">Identity &amp; CAC Services<small>NIN/BVN slips, modifications &amp; CAC</small></span>
-                                        <span className="slot__left num">High margin</span>
-                                    </label>
-                                </fieldset>
-
-                                <div className="today__foot">
-                                    <p className="today__price">
-                                        <span className="num">₦0</span>
-                                        <small>Starter plan, forever free</small>
-                                    </p>
-                                    <a className="btn" href={`${merchant_url}/register`}>
-                                        <span>Claim your store</span>
-                                        <ArrowRight className="btn__arrow" size={16} strokeWidth={2.2} />
-                                    </a>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </section>
-
-                {/* Section 3: Ruled lanes (Carrier Pipelines) */}
+                {/* Section 2: Ruled lanes (Carrier Pipelines) */}
                 <section className="section lanes" id="pipelines" aria-labelledby="lanes-head">
                     <div className="container">
                         <div className="head head--split">
@@ -869,7 +755,7 @@ void main(){
                         <div className="foot__col">
                             <h4>Platform</h4>
                             <nav className="foot__links" aria-label="Platform links">
-                                <a href="#demo">Live Demo</a>
+                                <a href="https://demo.affanhub.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
                                 <a href="#pipelines">Pipelines</a>
                                 <a href="#statement">Uptime</a>
                                 <a href="#prices">Pricing</a>
