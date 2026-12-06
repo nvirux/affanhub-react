@@ -299,7 +299,7 @@ void main(){
                         />
                     </Link>
                     <nav className="nav__links" aria-label="Main">
-                        <a href="https://demo.affanhub.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                        <a href="#demo">Live Demo</a>
                         <a href="#pipelines">Pipelines</a>
                         <a href="#statement">Uptime</a>
                         <a href="#prices">Pricing</a>
@@ -329,7 +329,7 @@ void main(){
                 {mobileMenuOpen && (
                     <div className="nav__drawer" role="region" aria-label="Mobile navigation">
                         <nav className="nav__drawer-links" aria-label="Mobile main links">
-                            <a href="https://demo.affanhub.com" target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)}>Live Demo</a>
+                            <a href="#demo" onClick={() => setMobileMenuOpen(false)}>Live Demo</a>
                             <a href="#pipelines" onClick={() => setMobileMenuOpen(false)}>Pipelines</a>
                             <a href="#statement" onClick={() => setMobileMenuOpen(false)}>Uptime</a>
                             <a href="#prices" onClick={() => setMobileMenuOpen(false)}>Pricing</a>
@@ -382,7 +382,7 @@ void main(){
                                     <span>Start for free</span>
                                     <ArrowRight className="btn__arrow" size={16} strokeWidth={2.2} />
                                 </a>
-                                <a className="btn btn--clear" href="https://demo.affanhub.com" target="_blank" rel="noopener noreferrer">
+                                <a className="btn btn--clear" href="#demo">
                                     Explore live demo
                                 </a>
                             </div>
@@ -433,7 +433,113 @@ void main(){
                     </div>
                 </section>
 
-                {/* Section 2: Ruled lanes (Carrier Pipelines) */}
+                {/* Section 2: Live Demo Storefront Section */}
+                <section className="section demo-section" id="demo" aria-labelledby="demo-head">
+                    <svg className="demo__decor-dots" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                        <pattern id="demo-grid-dots" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+                            <circle cx="2" cy="2" r="2" />
+                        </pattern>
+                        <rect width="100" height="100" fill="url(#demo-grid-dots)" />
+                    </svg>
+
+                    <div className="container demo__grid">
+                        <div className="demo__text">
+                            <h2 id="demo-head">Experience the customer buying journey</h2>
+                            <p className="lead">
+                                Explore an actual live AffanHub storefront. Test real airtime and data bundle selection, automated Moniepoint virtual bank accounts, and instant wallet top-ups.
+                            </p>
+                            <ul className="facts" style={{ marginTop: 'var(--space-lg)' }}>
+                                <li><span>Branding</span><b>0% AffanHub watermarks or logos</b></li>
+                                <li><span>Checkout</span><b>Automated 5-second customer wallet credit</b></li>
+                                <li><span>Mobile</span><b>100% responsive for smartphones and tablets</b></li>
+                            </ul>
+                            <div className="demo__actions">
+                                <a className="btn" href="https://demo.affanhub.com" target="_blank" rel="noopener noreferrer">
+                                    <span>Open live demo</span>
+                                    <ArrowRight className="btn__arrow" size={16} strokeWidth={2.2} />
+                                </a>
+                                <a className="btn btn--clear" href={`${merchant_url}/register`}>
+                                    Launch yours free
+                                </a>
+                            </div>
+                        </div>
+
+                        {/* Visual Live Storefront Services Grid */}
+                        <div className="today-wrap">
+                            <div className="today__plate" aria-hidden="true"></div>
+                            <div className="clear today" aria-labelledby="today-title">
+                                <div className="today__head">
+                                    <div>
+                                        <p className="today__title" id="today-title">Live Storefront</p>
+                                        <p className="today__date">Real-time order dispatch</p>
+                                    </div>
+                                    <dl className="today__temps">
+                                        <div><dt>Uptime</dt><dd className="num">99.98%</dd></div>
+                                        <div><dt>Latency</dt><dd className="num">1.4s</dd></div>
+                                    </dl>
+                                </div>
+
+                                <div className="journey-grid">
+                                    <div className="journey-tile">
+                                        <span className="journey-tile__icon">
+                                            <img src="/images/icons/mtn.png" alt="MTN Nigeria" />
+                                        </span>
+                                        <span className="journey-tile__title">MTN Data &amp; VTU</span>
+                                        <span className="journey-tile__meta">1.4s delivery</span>
+                                    </div>
+                                    <div className="journey-tile">
+                                        <span className="journey-tile__icon">
+                                            <img src="/images/icons/airtel.png" alt="Airtel Nigeria" />
+                                        </span>
+                                        <span className="journey-tile__title">Airtel Bundles</span>
+                                        <span className="journey-tile__meta">Direct gifting</span>
+                                    </div>
+                                    <div className="journey-tile">
+                                        <span className="journey-tile__icon">
+                                            <img src="/images/icons/glo.png" alt="Glo Mobile" />
+                                        </span>
+                                        <span className="journey-tile__title">Glo Data &amp; VTU</span>
+                                        <span className="journey-tile__meta">2.1s delivery</span>
+                                    </div>
+                                    <div className="journey-tile">
+                                        <span className="journey-tile__icon">
+                                            <img src="/images/icons/9mobile.png" alt="9mobile" />
+                                        </span>
+                                        <span className="journey-tile__title">9mobile Data &amp; VTU</span>
+                                        <span className="journey-tile__meta">1.9s delivery</span>
+                                    </div>
+                                    <div className="journey-tile">
+                                        <span className="journey-tile__icon">
+                                            <img src="/images/icons/nibss.png" alt="BVN Services" />
+                                        </span>
+                                        <span className="journey-tile__title">BVN Services</span>
+                                        <span className="journey-tile__meta">Modifications</span>
+                                    </div>
+                                    <div className="journey-tile">
+                                        <span className="journey-tile__icon">
+                                            <img src="/images/icons/cac.png" alt="CAC Registry" />
+                                        </span>
+                                        <span className="journey-tile__title">CAC Registry</span>
+                                        <span className="journey-tile__meta">Business lookups</span>
+                                    </div>
+                                </div>
+
+                                <div className="today__foot">
+                                    <p className="today__price">
+                                        <span className="num">₦0</span>
+                                        <small>Starter plan, forever free</small>
+                                    </p>
+                                    <a className="btn" href={`${merchant_url}/register`}>
+                                        <span>Claim your store</span>
+                                        <ArrowRight className="btn__arrow" size={16} strokeWidth={2.2} />
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Section 3: Ruled lanes (Carrier Pipelines) */}
                 <section className="section lanes" id="pipelines" aria-labelledby="lanes-head">
                     <div className="container">
                         <div className="head head--split">
@@ -755,7 +861,7 @@ void main(){
                         <div className="foot__col">
                             <h4>Platform</h4>
                             <nav className="foot__links" aria-label="Platform links">
-                                <a href="https://demo.affanhub.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                                <a href="#demo">Live Demo</a>
                                 <a href="#pipelines">Pipelines</a>
                                 <a href="#statement">Uptime</a>
                                 <a href="#prices">Pricing</a>
