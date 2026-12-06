@@ -4,12 +4,12 @@
  * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.8.0 */
 
 .refract-page {
-  --nav-h: 64px;
+  --nav-h: 58px;
 }
 
 /* Scoped entirely to .refract-page so NO other application views are affected */
 .refract-page {
-  font-size: 1.0625rem;
+  font-size: 1rem;
   color: var(--color-ink-2);
   background-color: var(--color-paper);
   font-family: var(--font-body);
@@ -97,13 +97,13 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
-  min-height: 48px;
-  padding: 0 var(--space-lg);
+  min-height: 44px;
+  padding: 0 20px;
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--color-accent);
   color: var(--color-accent-ink);
-  font: 600 var(--text-md)/1 var(--font-body);
+  font: 600 0.9375rem/1 var(--font-body);
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
@@ -325,7 +325,7 @@
 /* Hero: The deck on the left, the pool on the right + architectural hairline grid */
 .refract-page .hero {
   position: relative;
-  min-height: 720px;
+  min-height: 580px;
   display: grid;
   align-items: center;
   isolation: isolate;
@@ -423,24 +423,26 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gap-columns);
   align-items: center;
-  padding-top: calc(var(--nav-h) + var(--space-xl));
-  padding-bottom: var(--space-2xl);
+  padding-top: calc(var(--nav-h) + var(--space-lg));
+  padding-bottom: var(--space-xl);
 }
 
 .refract-page .hero__text {
-  grid-column: 1 / span 5;
+  grid-column: 1 / span 6;
 }
 
 .refract-page .hero h1 {
   font-size: var(--text-display);
-  max-width: 14ch;
+  max-width: 17ch;
+  line-height: 1.08;
 }
 
 .refract-page .hero .lead {
-  margin-top: var(--space-lg);
-  max-width: 32ch;
+  margin-top: var(--space-md);
+  max-width: 38ch;
   color: var(--color-ink-2);
-  font-size: clamp(1.125rem, 0.45vw + 1rem, 1.375rem);
+  font-size: clamp(0.95rem, 0.35vw + 0.85rem, 1.08rem);
+  line-height: 1.55;
 }
 
 .refract-page .hero__actions {
@@ -448,7 +450,7 @@
   grid-template-columns: repeat(2, minmax(0, auto));
   justify-content: start;
   gap: var(--space-sm);
-  margin-top: var(--space-xl);
+  margin-top: var(--space-lg);
 }
 
 .refract-page .hero__trust {
@@ -958,10 +960,10 @@
 }
 
 .refract-page .demo__stack {
-  grid-column: 6 / span 7;
+  grid-column: 7 / span 6;
   min-width: 0;
   position: relative;
-  padding: var(--space-md) 0 var(--space-md) 64px;
+  padding: var(--space-sm) 0 var(--space-sm) 42px;
 }
 
 .refract-page .demo__desktop-shell {
@@ -1049,25 +1051,25 @@
   top: 50%;
   transform: translateY(-48%);
   z-index: 2;
-  width: 210px;
-  border-radius: 30px;
-  border: 7px solid var(--color-ink);
+  width: 160px;
+  border-radius: 24px;
+  border: 6px solid var(--color-ink);
   background: var(--color-light);
-  box-shadow: 0 28px 56px -14px color-mix(in oklab, var(--color-ink) 38%, transparent);
+  box-shadow: 0 22px 44px -14px color-mix(in oklab, var(--color-ink) 35%, transparent);
   overflow: hidden;
   pointer-events: none;
   transition: transform 500ms var(--ease-out);
 }
 
 .refract-page .demo__stack:hover .demo__phone {
-  transform: translateY(-48%) translateX(-6px) rotate(-2.5deg);
+  transform: translateY(-48%) translateX(-5px) rotate(-2.5deg);
 }
 
 .refract-page .demo__phone-notch {
-  width: 72px;
-  height: 11px;
+  width: 56px;
+  height: 9px;
   margin: 0 auto;
-  border-radius: 0 0 10px 10px;
+  border-radius: 0 0 8px 8px;
   background: var(--color-ink);
 }
 
@@ -1277,20 +1279,19 @@
 /* Floating WhatsApp Button */
 .refract-page .wa-float {
   position: fixed;
-  right: 22px;
-  bottom: 22px;
+  right: 20px;
+  bottom: 20px;
   z-index: var(--z-sticky-nav);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 52px;
-  padding: 0 18px 0 15px;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
   border-radius: var(--radius-pill);
   background: #16a34a;
   color: #ffffff;
-  font: 700 0.875rem/1 var(--font-body);
   text-decoration: none;
-  box-shadow: 0 16px 32px -10px rgba(22, 163, 74, 0.55);
+  box-shadow: 0 12px 26px -8px rgba(22, 163, 74, 0.5);
   transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
 }
 
@@ -1651,7 +1652,7 @@
 @media (max-width: 75rem) {
   .refract-page .nav__links { gap: var(--space-md); }
   .refract-page .today-wrap { grid-column: 7 / span 6; }
-  .refract-page .pool { left: 44%; }
+  .refract-page .pool { left: 49%; }
 }
 
 @media (max-width: 60rem) {
@@ -1872,13 +1873,8 @@
   .refract-page .wa-float {
     right: 14px;
     bottom: 14px;
-    width: 50px;
-    height: 50px;
-    padding: 0;
-    justify-content: center;
-  }
-  .refract-page .wa-float__label {
-    display: none;
+    width: 46px;
+    height: 46px;
   }
 }
 
